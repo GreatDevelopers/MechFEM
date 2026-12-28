@@ -8,7 +8,7 @@ Sketch a structure, solve it, visualize the results, and check the engineering b
 
 [![Version](https://img.shields.io/badge/source-1.1.0-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
 
-**[Windows downloads](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2)** · **[Android 1.0.2](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2)** · **[Linux 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0)** · [Python 1.1.0](https://pypi.org/project/mechfem/1.1.0/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF (1.0.2)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
+**[Windows 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.0)** · **[Android 1.0.2](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2)** · **[Linux 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0)** · [Python 1.1.0](https://pypi.org/project/mechfem/1.1.0/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF (1.0.2)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
 
 ## See MechFEM in action
 
@@ -60,13 +60,13 @@ The [official 1.1.0 Linux x86_64 release](https://github.com/revengeramh/MechFEM
 
 Version 1.1.0 includes a source-based local browser host for Linux using the existing bilingual UI and solver. No hosted public service is included. See [setup, limitations and local security](docs/linux.md).
 
-## Windows installation (1.0.2 downloads until 1.1.0 distribution is verified)
+## Windows installation (1.1.0)
 
-1. Download the [1.0.2 installer](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-Setup.exe) or [portable ZIP](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-Portable.zip) from the [official release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2). Compare the download's SHA-256 with the provided manifest before running it.
+1. Download the [1.1.0 installer](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/MechFEM-Setup.exe) or [portable ZIP](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/MechFEM-Portable.zip) from the [official release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.0). Compare the download's SHA-256 with the [provided SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/SHA256SUMS.txt) before running it.
 2. Run `MechFEM-Setup.exe`, or extract the entire portable ZIP and open `MechFEM.exe`.
 3. Windows x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime are required. Python is bundled, and ordinary analysis runs offline.
 
-The 1.0.2 Windows installer is unsigned. A SHA-256 checksum verifies integrity, not the publisher's identity. Check the release notes and Authenticode signature separately. The application never executes downloaded updates automatically.
+The 1.1.0 Windows installer is unsigned. A SHA-256 checksum verifies integrity, not the publisher's identity. Check the release notes and Authenticode signature separately. The application never executes downloaded updates automatically.
 
 **Quick workflow:** choose a sample or draw a new sketch → define supports, loads and section → Solve → inspect diagrams and equilibrium → select a member for Mohr circle or export a report. On incompatible rectangular geometry, the app retains a labeled outer-fiber stress preview; valid width/depth and explicit re-solve are required for an interior shear result.
 
@@ -119,7 +119,7 @@ The [headless CLI](docs/cli.md) and [versioned API](docs/api.md) support explici
 
 ## Verification, validation & scope
 
-The 1.1.0rc1 candidate passed 563 Python, 44 JavaScript and 47 browser checks, with actual platform tests. See [development traceability](docs/development-checklist.md) and [independent benchmarks](benchmarks/external/). The previous release evidence below is retained for comparison.
+The final 1.1.0 source passed all 14 CI jobs, including the Python 3.9–3.15 test matrix, Windows native build and fresh-runner distribution acceptance, JavaScript numerical parity, composed UI and MCP checks. The [final source CI](https://github.com/revengeramh/MechFEM/actions/runs/52401692156), [Windows publication](https://github.com/revengeramh/MechFEM/actions/runs/52402578927), [Linux publication](https://github.com/revengeramh/MechFEM/actions/runs/52402631838) and [PyPI publication](https://github.com/revengeramh/MechFEM/actions/runs/52402689249) all succeeded. The 1.1.0rc1 candidate passed 563 Python, 44 JavaScript and 47 browser checks, with actual platform tests. See [development traceability](docs/development-checklist.md) and [independent benchmarks](benchmarks/external/). The previous release evidence below is retained for comparison.
 
 The project includes documented analytical comparisons, mesh convergence, signed force/energy and equilibrium checks, independent Python/JavaScript solver parity, browser interaction, fresh-runner Windows installer/portable acceptance, and clean wheel/sdist installs. The 1.0.2 reference suite includes **439 Python tests, 43 JavaScript numerical tests and 42 UI checks**. All 12 jobs in the [1.0.2 main test workflow](https://github.com/revengeramh/MechFEM/actions/runs/51469975488), [Windows publication and fresh-runner acceptance](https://github.com/revengeramh/MechFEM/actions/runs/51470105413), [package validation](https://github.com/revengeramh/MechFEM/actions/runs/51469975451), and [PyPI build and publication](https://github.com/revengeramh/MechFEM/actions/runs/51470207579) passed. The Android release APKs retain the existing certificate and were verified against published SHA-256 asset digests.
 
@@ -130,7 +130,7 @@ Selected commercial-solver references were actually run in Abaqus/Standard 2023:
 ## Documentation and support
 
 - [Android guide](android/README.md) · [Android release notes](releases/android-v1.0.2.md) · [Windows guide](docs/windows.md) · [Persian user guide (1.0.2 PDF)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [Persian text](GUIDE-FA.md) · [Python API](docs/python.md)
-- [Theoretical foundation](docs/theory.md) · [Numerical verification](VALIDATION.md) · [Release notes](releases/windows-v1.0.2.md) · [Changelog](CHANGELOG.md)
+- [Theoretical foundation](docs/theory.md) · [Numerical verification](VALIDATION.md) · [Windows 1.1.0 release notes](releases/windows-v1.1.0.md) · [Linux 1.1.0 release notes](releases/linux-v1.1.0.md) · [Changelog](CHANGELOG.md)
 - [GitHub Discussions](https://github.com/revengeramh/MechFEM/discussions) · [Report reproducible issues](https://github.com/revengeramh/MechFEM/issues) · [Contributing](CONTRIBUTING.md) · [Development roadmap](ROADMAP.md) · [MIT License](LICENSE)
 
 **Software Designer & Director:** [AmirMasouD Hadi](https://github.com/revengeramh) · امیرمسعود هادی
