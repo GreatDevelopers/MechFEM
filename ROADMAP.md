@@ -5,10 +5,10 @@ This is a living roadmap, not a release schedule. Version 1.1.0 establishes the 
 ## 1. Community and reproducibility
 
 - [x] GitHub Discussions and Issues are enabled on the public repository (confirmed in repository metadata on 2026-12-28).
-- [ ] Organize Discussions around usage questions, design proposals and community feedback; keep reproducible defects and concrete work items in Issues.
+- [x] Organize Discussions around usage questions, design proposals and community feedback; keep reproducible defects and concrete work items in Issues. The [welcome discussion](https://github.com/revengeramh/MechFEM/discussions/5) is pinned in General.
 - [x] Add reusable bug/feature report templates and nine versioned `.mfem` example files to the project.
 - [ ] Assign issue ownership, priorities and acceptance tests; review contributor documentation.
-- [ ] Maintain a public roadmap and release notes; separate planned capabilities from shipped features.
+- [x] Publish this roadmap and versioned release notes; keep them current as an ongoing maintenance responsibility.
 
 ## 2. One source of truth for platform components
 
@@ -26,14 +26,15 @@ Baseline audit (1.0.2 main, commit `992a41f`): 30 identical Python-package files
 - [x] Versioned loopback project validation/solve API for the supported planar subset, backed by the existing Python project solver; document boundaries.
 - [x] [Versioned 23-action API](docs/api.md) with schema, units, strict bounds, existing numerical solvers and supported advanced analysis/export.
 - [x] Add an initial headless CLI for supported planar project validation and static nodal results, with JSON output, exit codes and regression tests.
-- [x] Extend CLI to supported advanced analyses; add four independent [structured mesh builders](docs/mesh.md). Final platform packaging validation pending.
+- [x] Extend CLI to supported advanced analyses; add four independent [structured mesh builders](docs/mesh.md). PyPI 1.1.0 packaging and publication checks passed; platform-specific acceptance remains separate.
 - [ ] Preserve independent Python/JavaScript numerical parity as a cross-check; do not silently replace either solver or remove existing interfaces.
 
 ## 4. Linux and web app
 
-- [x] Linux source-based local browser host implemented and tested with the shared UI and Python bridge; see [Linux candidate](docs/linux.md).
+- [x] Linux source-based local browser host implemented and tested with the shared UI and Python bridge; see [Linux source host](docs/linux.md).
 - [x] Linux x86_64 portable local browser host built with bundled Python/NumPy; verified extracted archive and CLI. See [portable package](docs/linux-portable.md).
-- [ ] Native desktop toolkit integration, broader Linux distribution testing, and owner-approved release remain future gates.
+- [x] Publish the [1.1.0 Linux x86_64 portable release](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0) after extraction, CLI and browser acceptance checks.
+- [ ] Native desktop toolkit integration and broader Linux distribution testing remain future gates.
 - [x] Local PWA shell, manifest, icons, versioned static asset cache and live offline/reconnect checks; see [local web and API](docs/local-web.md).
 - [ ] Evaluate wider OS installability, performance/accessibility and optional hosted architecture separately; no public service exposed.
 - [ ] Test cross-platform input/output and GUI workflows, including unsupported features and data privacy. Release only supported platforms, with clearly labeled limitations.
