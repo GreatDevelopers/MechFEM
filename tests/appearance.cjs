@@ -226,7 +226,9 @@ test("Desktop glass chrome: rounded controls, smooth feedback, opaque canvas and
     }));
     let state=await chrome();
     assert.equal(state.button,"999px");
-    assert.equal(state.radius,"14px");
+    assert.equal(state.radius,"19px");
+    assert.equal(await page.locator("body > header").evaluate(e=>getComputedStyle(e).borderRadius),"21px");
+    assert.equal(await page.locator("#cadResultBody .metrics div").first().evaluate(e=>getComputedStyle(e).borderRadius),"14px");
     assert.equal(state.stage,"none");
     assert.match(state.toolbar,/blur\(14px\)/);
     assert.match(state.headerAnimation,/mfemGlassHeader/);
