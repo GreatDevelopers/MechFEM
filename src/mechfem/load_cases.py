@@ -1,5 +1,6 @@
 """Linear static load combinations and signed response envelopes."""
 import numpy as np
+from ._linalg import checked_cholesky
 
 
 def solve_load_combinations(stiffness, load_cases, coefficients, fixed_dofs):
@@ -39,7 +40,7 @@ def solve_load_combinations(stiffness, load_cases, coefficients, fixed_dofs):
         if not np.isfinite(scale).all() or np.any(scale <= 0):
             raise ValueError("Unstable structure.")
         try:
-            L = np.linalg.cholesky(Kff / scale[:, None] / scale)
+            L = checked_cholesky(Kff / scale[:, None] / scale)
             if np.min(np.diag(L)) < 1e-7:
                 raise np.linalg.LinAlgError("Near mechanism")
             u[:, free] = (np.linalg.solve(L.T, np.linalg.solve(L, loads[:, free].T / scale[:, None])) /

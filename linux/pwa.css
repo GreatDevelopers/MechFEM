@@ -1,0 +1,5 @@
+#pwaStatusCard{margin:.65rem 0;padding:.6rem;border:1px solid var(--line,#718892);border-radius:.5rem}
+#pwaMode{font-weight:bold;max-width:100%;overflow-wrap:anywhere}
+#pwaMode[data-state="local"]{color:#168768}
+#pwaMode[data-state="offline"]{color:#d28a28}
+#pwaStatusCard .row{flex-wrap:wrap}

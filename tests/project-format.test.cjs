@@ -40,3 +40,19 @@ test("Invalid and unsupported project versions fail without implicit migration",
   for (const invalid of ["{","null","[]","5",'{"schemaVersion":2}','{"schemaVersion":"1"}'])
     assert.throws(()=>decodeProject(invalid));
 });
+
+test("Downloadable .mfem files exactly reproduce all built-in examples", () => {
+  const names = ["simply-supported-point-load", "cantilever-tip-load", "simply-supported-uniform-load", "simply-supported-triangular-load", "two-span-continuous-beam", "overhanging-beam", "triangular-truss", "bridge-truss", "portal-frame"];
+  const folder = path.join(__dirname, "../examples/projects");
+  assert.equal(names.length, examples.length);
+  assert.equal(fs.readdirSync(folder).filter(n => n.endsWith(".mfem")).length, names.length);
+  for (const [i, name] of names.entries()) {
+    const raw = fs.readFileSync(path.join(folder, name + ".mfem"), "utf8");
+    assert.equal(JSON.parse(raw).schemaVersion, 1);
+    const loaded = decodeProject(raw), original = examples[i][1];
+    compare(loaded, original);
+    const a=solve(loaded), b=solve(original);
+    compare(a.u,b.u); compare(a.R,b.R);
+    compare(a.members.map(x=>x.N),b.members.map(x=>x.N));
+  }
+});

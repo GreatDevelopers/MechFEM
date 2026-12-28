@@ -1,6 +1,6 @@
 # MechFEM for Android 1.0.2
 
-The mobile edition of MechFEM, with local, offline model solving, bilingual interface, touch-friendly sketch and result views, searchable full-screen guidance, project files, on-device English OCR and Android print/PDF support. The source snapshot is derived from the common Windows/Python 1.0.2 source; it contains the composed mobile assets and the exact common solver source for reproducibility.
+The mobile edition of MechFEM, with local, offline model solving, bilingual interface, touch-friendly sketch and result views, searchable full-screen guidance, project files, on-device English OCR and Android print/PDF support. In the development source, Android consumes the canonical Python package in `src/mechfem` and composes its UI from the shared desktop source plus mobile overlays. Generated assets are not committed. The previously released 1.0.2 APKs remain unchanged. The 1.1.0 source uses the consolidated build. Obtain release-signed APKs only from the official release page; the previous signed 1.0.2 remains available.
 
 ## Install
 
@@ -25,7 +25,9 @@ gradle :app:assembleRelease -PmechfemLegacy=true
 gradle :app:assembleRelease -PmechfemPython=/absolute/path/to/python3.13
 ```
 
-Builds are unsigned by default. Sign only with your own protected key; never commit credentials. The official distributed Android APKs are signed using the project's dedicated certificate. For modern and legacy variants the selected Python and NumPy versions differ (3.13/2.3.2 and 3.11/1.26.2); engineering code remains identical. Dependencies are downloaded from official repositories. Install debug builds only for development; debug packages cannot update the release app.
+Gradle composes UI assets automatically via `composeAndroidAssets`. To generate the same files for host browser tests, run `python android/compose.py` from the repository root. Set `-PmechfemComposePython=/absolute/path/to/python` if the default host Python command is unavailable. The composed assets are written to `dist/Android/assets`; the mobile bridge and help overrides live under `android/ui`.
+
+Builds are unsigned by default. Sign only with your own protected key; never commit credentials. The official distributed Android APKs are signed using the project's dedicated certificate. For modern and legacy variants the selected Python and NumPy versions differ (3.13/2.6.0 and 3.11/1.26.2); engineering code remains identical. Dependencies are downloaded from official repositories. Install debug builds only for development; debug packages cannot update the release app.
 
 ## Verification and scope
 

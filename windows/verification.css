@@ -1,0 +1,14 @@
+#verificationDialog{width:min(1120px,94vw);max-height:90vh;overflow:auto}
+.verifySummary{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+.verifyBadge{padding:.35rem .65rem;border:1px solid currentColor;border-radius:.5rem;font-weight:bold}
+.verifyBadge.pass,.verifyStatus.pass{color:#168768}
+.verifyBadge.fail,.verifyBadge.error,.verifyStatus.fail,.verifyStatus.error{color:#d05050}
+.verifyBadge.pending,.verifyBadge.unsupported,.verifyBadge.unavailable,.verifyStatus.pending,.verifyStatus.unsupported,.verifyStatus.unavailable{opacity:.8}
+.verifyToolbar{flex-wrap:wrap;gap:.5rem}
+#verifyFormula{padding:.75rem;border:1px solid var(--line,#718892);border-radius:.5rem;overflow-wrap:anywhere;line-height:1.55}
+.verifyTableWrap{overflow-x:auto;max-width:100%}
+#verifyTable{min-width:800px;width:100%;font-size:.92em}
+#verifyTable td:not(:first-child),#verifyTable th:not(:first-child){direction:ltr;white-space:nowrap}
+#verifyTable td:first-child{min-width:160px;text-align:start}
+.verifyStatus{font-weight:bold}
+@media(max-width:650px){#verificationDialog{width:96vw;max-height:88dvh}.verifyToolbar label{width:100%}.verifyToolbar select{max-width:100%}.verifyTableWrap{border:1px solid var(--line,#718892)}}

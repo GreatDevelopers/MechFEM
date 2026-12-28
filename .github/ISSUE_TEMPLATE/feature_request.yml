@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose an improvement with a concrete use case.
+title: '[Feature]: '
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow gap
+      description: What are you trying to do, and what currently prevents it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Alternatives, existing tools, or benchmarks
+      description: For new numerical methods, please include a reproducible reference or test case when available.

@@ -2,6 +2,14 @@
 
 All notable changes to MechFEM are documented in this file.
 
+## 1.1.0 — modular cross-platform analysis and reproducibility
+
+- Consolidate canonical Python and desktop UI source for Windows, Linux and Android; retain platform adapters and existing project format.
+- Add a versioned 23-action headless API and CLI, four independent structured mesh builders, local loopback/PWA and optional read-only MCP stdio.
+- Add nine downloadable teaching models, live bilingual verification and independently executed CalculiX/FreeCAD checks with raw evidence.
+- Validate Cholesky factorization with an independent scaled fallback when a numerical backend produces invalid results; preserve rejection of non-positive-definite inputs.
+- Move the Android 64-bit candidate to NumPy 2.6.0 with 16 KB ELF alignment; keep legacy 32-bit NumPy 1.26.2. Native acceptance and production signing are separate distribution gates.
+
 ## 1.0.2 — stress contours and accessible result workspace
 
 - Display sampled absolute extreme-fiber normal stress along planar beams and frames using one zero-to-global-peak MPa scale. Trusses retain uniform absolute axial stress. Red denotes the displayed maximum, not material failure.

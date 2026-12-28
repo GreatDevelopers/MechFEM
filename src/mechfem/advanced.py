@@ -1,5 +1,6 @@
 """Direct stiffness in space and linearized planar instability. SI units throughout."""
 import numpy as np
+from ._linalg import checked_cholesky
 
 from .frame import frame_element_stiffness
 
@@ -28,7 +29,7 @@ def _factor(K):
     if not len(scale) or np.any(scale <= 0) or not np.isfinite(K).all():
         raise ValueError("mechanism")
     try:
-        L = np.linalg.cholesky(K / scale[:, None] / scale)
+        L = checked_cholesky(K / scale[:, None] / scale)
     except np.linalg.LinAlgError as exc:
         raise ValueError("mechanism") from exc
     if np.min(np.diag(L)) < 1e-6:

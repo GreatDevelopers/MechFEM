@@ -5,6 +5,7 @@ planar facets. A weak spin-consistent drilling penalty stabilizes the
 otherwise nonphysical normal rotation. It is not a curved MITC shell.
 """
 import numpy as np
+from ._linalg import checked_cholesky
 from .plate import _shape,_geometry,_GAUSS,_properties,plate_element,plate_resultants
 
 
@@ -105,7 +106,7 @@ def solve_shell(nodes,elements,E,nu,thickness,pressure,fixed_dofs,*,nodal_loads=
         if np.any(diag<=0):raise ValueError("Unstable shell mesh or restraints.")
         scale=np.sqrt(diag);ks=k/scale[:,None]/scale
         try:
-            L=np.linalg.cholesky(ks)
+            L=checked_cholesky(ks)
             if np.min(np.diag(L))<1e-7:raise np.linalg.LinAlgError("Near mechanism")
             u[free]=np.linalg.solve(ks,F[free]/scale)/scale
         except np.linalg.LinAlgError as exc:raise ValueError("Unstable shell mesh or restraints.") from exc
@@ -136,9 +137,9 @@ def cylindrical_shell(radius,length,ncirc,nz,E,nu,thickness,pressure,*,drilling_
     if (not np.isfinite([radius,length,q]).all() or min(radius,length)<=0 or
             not isinstance(ncirc,(int,np.integer)) or isinstance(ncirc,bool) or ncirc<4 or ncirc%4 or
             not isinstance(nz,(int,np.integer)) or isinstance(nz,bool) or nz<1):raise ValueError("Invalid cylinder mesh parameters.")
-    angles=2*np.pi*np.arange(ncirc)/ncirc;z=np.linspace(0,length,nz+1)
-    nodes=np.array([[radius*np.cos(a),radius*np.sin(a),v] for v in z for a in angles])
-    e=np.array([[j*ncirc+i,j*ncirc+(i+1)%ncirc,(j+1)*ncirc+(i+1)%ncirc,(j+1)*ncirc+i] for j in range(nz) for i in range(ncirc)])
+    from .mesh import cylindrical_surface_mesh
+    mesh=cylindrical_surface_mesh(radius,length,ncirc,nz)
+    nodes,e=mesh.nodes.copy(),mesh.elements.copy()
     fixed=[6*i+2 for i in range(ncirc)]+[1,6*(ncirc//2)+1,6*(ncirc//4)]
     r=solve_shell(nodes,e,E,nu,thickness,q,fixed,drilling_penalty=drilling_penalty)
     radial=np.sum(r['displacements'][:,:2]*(nodes[:,:2]/radius),axis=1)
@@ -160,10 +161,9 @@ def folded_shell(panel_length,width,angle_degrees,nx,ny,E,nu,thickness,pressure,
     if (not np.isfinite([a,b,angle]).all() or min(a,b)<=0 or not -150<=angle<=150 or
             not isinstance(nx,(int,np.integer)) or isinstance(nx,bool) or nx<1 or
             not isinstance(ny,(int,np.integer)) or isinstance(ny,bool) or ny<1):raise ValueError("Invalid folded shell mesh parameters.")
-    radians=np.radians(angle);s=np.linspace(0,2*a,2*nx+1);y=np.linspace(0,b,ny+1)
-    profile=np.column_stack([np.minimum(s,a)+np.maximum(s-a,0)*np.cos(radians),np.maximum(s-a,0)*np.sin(radians)])
-    nodes=np.array([[x,v,z] for v in y for x,z in profile]);m=2*nx+1
-    e=np.array([[j*m+i,j*m+i+1,(j+1)*m+i+1,(j+1)*m+i] for j in range(ny) for i in range(2*nx)])
+    from .mesh import folded_surface_mesh
+    mesh=folded_surface_mesh(a,b,angle,nx,ny)
+    nodes,e=mesh.nodes.copy(),mesh.elements.copy();m=2*nx+1
     fixed=[6*(j*m)+k for j in range(ny+1) for k in range(6)]
     r=solve_shell(nodes,e,E,nu,thickness,pressure,fixed,drilling_penalty=drilling_penalty)
     r.update(nodes=nodes,elements=e);return r

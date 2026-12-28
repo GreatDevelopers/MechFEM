@@ -1,13 +1,9 @@
 // Optional Edge smoke test. Run from the repository root with playwright-core installed.
-const { chromium } = require("playwright-core");
+const { launchBrowser } = require("./browser.cjs");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 (async () => {
-  const browser = await chromium.launch({
-    channel: process.env.BROWSER_CHANNEL || "msedge",
-    headless: true,
-    args: ["--disable-gpu"],
-  });
+  const browser = await launchBrowser();
   try {
     const p = await browser.newPage({ viewport: { width: 1366, height: 850 } });
     const errors = [];

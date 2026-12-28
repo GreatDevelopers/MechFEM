@@ -1,12 +1,12 @@
 <h1><img src="https://raw.githubusercontent.com/revengeramh/MechFEM/main/docs/images/mechfem-mark.gif" alt="Animated MechFEM truss emblem" width="64" height="64" align="middle"> MechFEM</h1>
 
-![MechFEM — Computational Mechanics & Finite Element Analysis for Windows and Android](mechfem-platform-banner.png)
+![MechFEM — Computational Mechanics & Finite Element Analysis for Windows, Android and Linux](mechfem-platform-banner.png)
 
-**Open-source computational mechanics & finite element analysis** · Windows · Android · Python · English & فارسی
+**Open-source computational mechanics & finite element analysis** · Windows · Android · Linux · Python · English & فارسی
 
 Sketch a structure, solve it, visualize the results, and check the engineering behind the numbers. MechFEM is a transparent educational and research platform for structural analysis and FEM, designed by **AmirMasouD Hadi**.
 
-[![Version](https://img.shields.io/badge/version-1.0.2-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
+[![Version](https://img.shields.io/badge/source-1.1.0-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
 
 **[Windows downloads](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2)** · **[Android downloads](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2)** · [Python package](https://pypi.org/project/mechfem/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
 
@@ -27,6 +27,10 @@ The persistent results toolbar turns a drawing into an engineering workspace: re
 
 These are actual 1.0.2 engineering interface captures, not design mockups. The animated emblem is illustrative and does not represent a calculated load history.
 
+## Verification center and programmable interfaces
+
+Version 1.1.0 adds a bilingual live [Verification Center](docs/verification-center.md). It checks nine elementary mechanics benchmarks against analytical references, exposes discrepancies and tolerances, and exports reproducible model files and JSON results. This is numerical verification, not physical validation or safety certification. The release source also includes a [versioned 23-action analysis API](docs/api.md), [reusable structured meshes](docs/mesh.md), [optional local MCP adapter](docs/mcp.md), and [independent CalculiX/FreeCAD checks](benchmarks/external/). These features are introduced in 1.1.0.
+
 ## Capabilities
 
 | Area | MechFEM provides |
@@ -40,7 +44,19 @@ These are actual 1.0.2 engineering interface captures, not design mockups. The a
 | Interchange and reports | Versioned `.mfem` projects, SI/US input, 24 nominal reference sections and six materials, planar DXF, Abaqus INP, PDF/Word/Excel reports |
 | Learning | Worked equilibrium and stiffness examples, 90 exercises across 18 topics, hints, generated assessments and numerical grading |
 
-## Windows installation
+## Local web / PWA
+
+The local host includes a [local web app](docs/local-web.md) with an installable manifest and a versioned offline shell, plus authenticated loopback endpoints for planar projects. The browser-only mode supports core planar analysis without the local host; advanced calculations need the local Python engine. No public server or installation on all OSes is claimed.
+
+## Linux portable
+
+An x86_64 Linux portable host bundles the numerical engine and serves the same bilingual local browser/PWA interface. See [portable setup and limits](docs/linux-portable.md) and [development traceability](docs/development-checklist.md).
+
+## Linux source-based host
+
+Version 1.1.0 includes a source-based local browser host for Linux using the existing bilingual UI and solver. No hosted public service is included. See [setup, limitations and local security](docs/linux.md).
+
+## Windows installation (1.0.2 downloads until 1.1.0 distribution is verified)
 
 1. Download the [1.0.2 installer](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-Setup.exe) or [portable ZIP](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-Portable.zip) from the [official release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2). Compare the download's SHA-256 with the provided manifest before running it.
 2. Run `MechFEM-Setup.exe`, or extract the entire portable ZIP and open `MechFEM.exe`.
@@ -50,7 +66,7 @@ The 1.0.2 Windows installer is unsigned. A SHA-256 checksum verifies integrity, 
 
 **Quick workflow:** choose a sample or draw a new sketch → define supports, loads and section → Solve → inspect diagrams and equilibrium → select a member for Mohr circle or export a report. On incompatible rectangular geometry, the app retains a labeled outer-fiber stress preview; valid width/depth and explicit re-solve are required for an interior shear result.
 
-## Android application
+## Android application (current signed downloads)
 
 **MechFEM for Android 1.0.2** brings the same engineering solver to phones and tablets, with a Persian/English touch interface, mobile sketch and model tools, large result cards, direct member Mohr circle, full-screen searchable help, offline English OCR and native file import/export.
 
@@ -89,7 +105,15 @@ print(calculate_truss_results(nodes, elements, E, A, u))
 
 The two supports each carry 5 kN vertically. The bottom member carries 5 kN in tension; the two diagonals each carry about 7.071 kN in compression. Loads and properties in this Python example use consistent SI units.
 
+## Reproducible project files
+
+Open the [nine downloadable `.mfem` examples](examples/projects/) directly in the Windows or Android interface. The models match the built-in teaching examples and are tested against the project format.
+
+The [headless CLI](docs/cli.md) and [versioned API](docs/api.md) support explicit, reproducible calculation requests.
+
 ## Verification, validation & scope
+
+The 1.1.0rc1 candidate passed 563 Python, 44 JavaScript and 47 browser checks, with actual platform tests. See [development traceability](docs/development-checklist.md) and [independent benchmarks](benchmarks/external/). The previous release evidence below is retained for comparison.
 
 The project includes documented analytical comparisons, mesh convergence, signed force/energy and equilibrium checks, independent Python/JavaScript solver parity, browser interaction, fresh-runner Windows installer/portable acceptance, and clean wheel/sdist installs. The 1.0.2 reference suite includes **439 Python tests, 43 JavaScript numerical tests and 42 UI checks**. All 12 jobs in the [1.0.2 main test workflow](https://github.com/revengeramh/MechFEM/actions/runs/51469975488), [Windows publication and fresh-runner acceptance](https://github.com/revengeramh/MechFEM/actions/runs/51470105413), [package validation](https://github.com/revengeramh/MechFEM/actions/runs/51469975451), and [PyPI build and publication](https://github.com/revengeramh/MechFEM/actions/runs/51470207579) passed. The Android release APKs retain the existing certificate and were verified against published SHA-256 asset digests.
 
@@ -101,6 +125,6 @@ Selected commercial-solver references were actually run in Abaqus/Standard 2023:
 
 - [Android guide](android/README.md) · [Android release notes](releases/android-v1.0.2.md) · [Windows guide](docs/windows.md) · [Persian user guide (PDF)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [Persian text](GUIDE-FA.md) · [Python API](docs/python.md)
 - [Theoretical foundation](docs/theory.md) · [Numerical verification](VALIDATION.md) · [Release notes](releases/windows-v1.0.2.md) · [Changelog](CHANGELOG.md)
-- [Report reproducible issues](https://github.com/revengeramh/MechFEM/issues) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+- [Report reproducible issues](https://github.com/revengeramh/MechFEM/issues) · [Contributing](CONTRIBUTING.md) · [Development roadmap](ROADMAP.md) · [MIT License](LICENSE)
 
 **Software Designer & Director:** [AmirMasouD Hadi](https://github.com/revengeramh) · امیرمسعود هادی

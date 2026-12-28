@@ -9,7 +9,7 @@
     ["model",T("پروژه","Model"),["photo","ask","recovery","catalog","units","exchange"]],
     ["analysis",T("تحلیل","Analysis"),["space3","buckle","vibrate","loadCases","influence"]],
     ["advanced",T("پیشرفته","Advanced"),["fatigue","nonlinear","plate","shell"]],
-    ["learn",T("آموزش و راهنما","Learn & Help"),["strength","learn"]]
+    ["learn",T("آموزش و راهنما","Learn & Help"),["strength","learn","verification"]]
   ];
   const appearance=document.querySelector("body>header .appearance"),supportGroup=document.createElement("div");
   supportGroup.id="topSupportGroup";supportGroup.setAttribute("role","group");supportGroup.setAttribute("aria-label",T("راه‌های پشتیبانی","Support channels"));

@@ -1,5 +1,6 @@
 
 import numpy as np
+from ._linalg import checked_cholesky
 
 
 def newmark_analysis(
@@ -185,7 +186,7 @@ def newmark_analysis(
     Cff = C[np.ix_(free_dofs, free_dofs)]
 
     try:
-        np.linalg.cholesky(Mff)
+        checked_cholesky(Mff)
     except np.linalg.LinAlgError as exc:
         raise ValueError(
             "The reduced mass matrix must be positive definite."

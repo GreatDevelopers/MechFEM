@@ -1,5 +1,6 @@
 """Linear isotropic Mindlin-Reissner plates using MITC4 shear interpolation."""
 import numpy as np
+from ._linalg import checked_cholesky
 
 _GAUSS = (-1/np.sqrt(3), 1/np.sqrt(3))
 
@@ -126,7 +127,7 @@ def solve_plate(nodes,elements,E,nu,thickness,pressure,fixed_dofs,*,shear_correc
         if np.any(diag<=0):raise ValueError("Unstable plate mesh or restraints.")
         scale=np.sqrt(diag);ks=k/scale[:,None]/scale
         try:
-            c=np.linalg.cholesky(ks)
+            c=checked_cholesky(ks)
             if np.min(np.diag(c))<1e-7:raise np.linalg.LinAlgError("Near mechanism")
             u[free]=np.linalg.solve(ks,F[free]/scale)/scale
         except np.linalg.LinAlgError as exc:raise ValueError("Unstable plate mesh or restraints.") from exc
@@ -152,10 +153,9 @@ def rectangular_plate(a,b,nx,ny,E,nu,thickness,pressure,*,boundary="simply_suppo
             not isinstance(nx,(int,np.integer)) or isinstance(nx,bool) or not isinstance(ny,(int,np.integer)) or isinstance(ny,bool) or min(nx,ny)<2 or
             boundary not in ("simply_supported","clamped") or loading not in ("uniform","sine")):
         raise ValueError("Invalid rectangular plate parameters.")
-    xs,ys=np.linspace(0,a,nx+1),np.linspace(0,b,ny+1)
-    nodes=np.array([(x,y) for y in ys for x in xs])
-    edges=np.array([[j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i]
-                    for j in range(ny) for i in range(nx)])
+    from .mesh import rectangular_mesh
+    mesh=rectangular_mesh(a,b,nx,ny)
+    nodes,edges=mesh.nodes.copy(),mesh.elements.copy()
     fixed=[]
     for j in range(ny+1):
         for i in range(nx+1):
