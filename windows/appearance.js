@@ -80,16 +80,20 @@
   dark.addEventListener("change", apply);
   reduce.addEventListener("change", apply);
 
+  function softDesktop() {
+    return !document.querySelector('link[href="android-mobile.css"]') &&
+      matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches;
+  }
   function reveal(el, delay = 0) {
     el.getAnimations()
       .filter((a) => a.id === "feedback")
       .forEach((a) => a.cancel());
     el.animate(
       [
-        { opacity: 0.45, transform: "translateY(7px)" },
+        { opacity: softDesktop() ? .74 : .45, transform: softDesktop() ? "translateY(4px)" : "translateY(7px)" },
         { opacity: 1, transform: "none" },
       ],
-      { id: "feedback", duration: 320, delay, easing: "cubic-bezier(.16,.82,.25,1)", fill: "backwards" },
+      { id: "feedback", duration: softDesktop() ? 480 : 320, delay: softDesktop() ? delay * 1.5 : delay, easing: "cubic-bezier(.16,.82,.25,1)", fill: "backwards" },
     );
   }
   // Trace the actual members once. Geometry and numerical labels stay fixed.
@@ -105,7 +109,7 @@
       flow.append(line);
     }
     board.append(flow);
-    setTimeout(() => flow.remove(), 850);
+    setTimeout(() => flow.remove(), softDesktop() ? 1275 : 850);
   }
   function feedback() {
     if (prefs.motion !== "on") return;
@@ -174,7 +178,7 @@
       pulse.style.left = e.clientX - box.left + "px";
       pulse.style.top = e.clientY - box.top + "px";
       stage.append(pulse);
-      setTimeout(() => pulse.remove(), 500);
+      setTimeout(() => pulse.remove(), softDesktop() ? 750 : 500);
     });
   });
 })();

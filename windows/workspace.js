@@ -289,7 +289,7 @@
         el.getAnimations().filter(a=>a.id==="feedback").forEach(a=>a.cancel());
         const frames=desktop?[{opacity:.78,transform:i===0?"none":"translateY(3px)"},{opacity:1,transform:"none"}]:
           i===0?[{opacity:.1,transform:"translateY(10px)"},{opacity:1,transform:"none"}]:[{opacity:.15,transform:"translateY(7px)"},{opacity:1,transform:"none"}];
-        const a=el.animate(frames,{duration:desktop?(i===0?245:260):(i===0?430:360),delay:i===0?0:(i-1)*(desktop?27:48),easing:"cubic-bezier(.18,.8,.24,1)"});
+        const a=el.animate(frames,{duration:desktop?(i===0?368:390):(i===0?430:360),delay:i===0?0:(i-1)*(desktop?40:48),easing:"cubic-bezier(.18,.8,.24,1)"});
         a.id="feedback";
       });
     });
@@ -320,8 +320,36 @@
   }
   function closeStress(){$("memberStress").open=false;body.dataset.stress="false";resultCaption();}
   function openSketch(){closeStress();setResultSize("collapsed");}
-  expand.onclick=()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();};
-  collapse.onclick=()=>{if(resultsCard.dataset.size==="collapsed"){setResultSize("normal");focusResults();}else openSketch();};
+  // Snapshot-based desktop dock transitions: the real viewport remains
+  // correctly laid out and interactive. The animation never changes FE data
+  // or interpolates a physical result. Older WebViews use the direct layout.
+  let dockTransition=null,dockEpoch=0;
+  function smoothDock(change){
+    const root=document.documentElement;
+    const epoch=++dockEpoch;
+    if(dockTransition){dockTransition.skipTransition();dockTransition=null;}
+    const enabled=root.dataset.motion==="on"&&!document.querySelector('link[href="android-mobile.css"]')&&
+      matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches&&
+      typeof document.startViewTransition==="function";
+    if(!enabled){root.classList.remove("mfem-dock-transition");change();return;}
+    root.classList.add("mfem-dock-transition");
+    let applied=false;
+    const update=()=>{
+      if(epoch!==dockEpoch||applied)return;
+      applied=true;change();
+      if(m&&svg.clientWidth>150&&svg.clientHeight>120){fit();draw();}
+    };
+    try{
+      const animation=document.startViewTransition(update);
+      dockTransition=animation;
+      animation.updateCallbackDone.catch(()=>update());
+      animation.finished.catch(()=>{}).finally(()=>{
+        if(epoch===dockEpoch){root.classList.remove("mfem-dock-transition");dockTransition=null;}
+      });
+    }catch(_){update();root.classList.remove("mfem-dock-transition");}
+  }
+  expand.onclick=()=>smoothDock(()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();});
+  collapse.onclick=()=>smoothDock(()=>{if(resultsCard.dataset.size==="collapsed"){setResultSize("normal");focusResults();}else openSketch();});
   $("msOpen").addEventListener("click",()=>{setResultSize("expanded");body.dataset.stress="true";body.scrollTop=0;caption.textContent=T("تنش نقطه‌ای و دایره مور","Point stress & Mohr circle");resultFeedback();focusResults();},true);
   $("memberStress").addEventListener("toggle",()=>{body.dataset.stress=String($("memberStress").open);body.scrollTop=0;resultCaption();});
   $("blank").addEventListener("click",openSketch,true);

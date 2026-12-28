@@ -44,3 +44,5 @@ packages with test-signed or unsigned builds.
 The stable 1.1.0 desktop polish adds pill-shaped controls, translucent chrome and motion-scoped feedback; its browser test checks numerical state preservation, reduced-motion behavior, mobile isolation and opaque engineering diagrams.
 
 The refined final desktop design passed 563 Python, 44 JavaScript and 47 live browser checks (one optional screenshot-only check skipped), including desktop geometry/state preservation, motion preferences, bilingual layout, five viewport sizes and mobile isolation.
+
+Desktop motion refinement increases the scoped transition durations approximately 1.5× and adds snapshot-based split/full-width transitions with a synchronous fallback. A real Chromium test verifies both transitions finish, numerical state remains unchanged, Android isolation and disabled/reduced motion.
