@@ -16,7 +16,7 @@ Baseline audit (1.0.2 main, commit `992a41f`): 30 identical Python-package files
 
 - [x] Version 1.1.0 uses `src/mechfem` as the canonical Python package with native adapters retained.
 - [x] Version 1.1.0 composes all Android UI assets reproducibly; verified 44 files against the public 1.0.2 baseline.
-- [x] Windows WebView and Android 32/64 emulator smoke tests passed on 1.1.0rc1; final stable distribution acceptance is separate.
+- [x] Windows WebView and Android 32/64 emulator smoke tests passed on 1.1.0rc1. The [stable Windows 1.1.0 release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.0) passed fresh-runner installer and portable acceptance. A production-signed Android 1.1.0 upgrade remains pending.
 - [x] Share the JSON bridge and generate the Android UI from the existing desktop composer; retain platform adapters and OCR behavior.
 - [ ] Add source/asset consistency checks, documented build versions, and native Windows/Android acceptance gates. Preserve signing identity and compatibility with existing `.mfem` files.
 
