@@ -59,7 +59,10 @@
     const button=document.createElement("button");button.type="button";button.dataset.cadTab=key;
     button.textContent=label;button.setAttribute("role","tab");button.id="cadTab-"+key;button.setAttribute("aria-controls",panes.get(key).id);
     panes.get(key).setAttribute("role","tabpanel");panes.get(key).setAttribute("aria-labelledby",button.id);
-    button.onclick=()=>showCommands(key);tabs.append(button);
+    button.onclick=e=>{
+      const change=()=>{showCommands(key);if(key==="sketch")openSketch();};
+      if(e.isTrusted)smoothDock(change,false);else change();
+    };tabs.append(button);
   }
   tabs.addEventListener("keydown",e=>{
     if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
@@ -75,7 +78,10 @@
   const setRibbon=collapsed=>{ribbon.hidden=collapsed;toggle.setAttribute("aria-expanded",String(!collapsed));
     toggle.textContent=collapsed?T("ابزارها","Tools"):T("جمع کردن","Collapse");};
   setRibbon(localStorage.getItem(preference)==="yes");
-  toggle.onclick=()=>{setRibbon(!ribbon.hidden);localStorage.setItem(preference,ribbon.hidden?"yes":"no");};
+  toggle.onclick=e=>{
+    const change=()=>{setRibbon(!ribbon.hidden);localStorage.setItem(preference,ribbon.hidden?"yes":"no");};
+    if(e.isTrusted)smoothDock(change,false);else change();
+  };
   showCommands("sketch");
   // A real command search: commands remain the original controls; a search
   // result opens its tab and invokes the same handler, never a new solver.
@@ -324,7 +330,7 @@
   // correctly laid out and interactive. The animation never changes FE data
   // or interpolates a physical result. Older WebViews use the direct layout.
   let dockTransition=null,dockEpoch=0;
-  function smoothDock(change){
+  function smoothDock(change,refit=true){
     const root=document.documentElement;
     const epoch=++dockEpoch;
     if(dockTransition){dockTransition.skipTransition();dockTransition=null;}
@@ -337,7 +343,7 @@
     const update=()=>{
       if(epoch!==dockEpoch||applied)return;
       applied=true;change();
-      if(m&&svg.clientWidth>150&&svg.clientHeight>120){fit();draw();}
+      if(refit&&m&&svg.clientWidth>150&&svg.clientHeight>120){fit();draw();}
     };
     try{
       const animation=document.startViewTransition(update);
@@ -348,6 +354,7 @@
       });
     }catch(_){update();root.classList.remove("mfem-dock-transition");}
   }
+  window.mechfemSmoothDock=change=>smoothDock(change,false);
   expand.onclick=()=>smoothDock(()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();});
   collapse.onclick=()=>smoothDock(()=>{if(resultsCard.dataset.size==="collapsed"){setResultSize("normal");focusResults();}else openSketch();});
   $("msOpen").addEventListener("click",()=>{setResultSize("expanded");body.dataset.stress="true";body.scrollTop=0;caption.textContent=T("تنش نقطه‌ای و دایره مور","Point stress & Mohr circle");resultFeedback();focusResults();},true);
@@ -359,7 +366,6 @@
     if(!e.target.closest("[data-view]"))return;
     closeStress();setResultSize(resultsCard.dataset.size==="expanded"?"expanded":"normal");body.scrollTop=0;resultCaption();resultFeedback();focusResults();
   });
-  tabs.addEventListener("click",e=>{if(e.target.closest('[data-cad-tab="sketch"]'))openSketch();});
   tools.addEventListener("click",e=>{if(e.target.closest('[data-tool="line"],[data-tool="split"]'))openSketch();});
   setResultSize("collapsed");
   const status=document.createElement("span");status.id="cadSolveState";status.setAttribute("role","status");info.prepend(status);

@@ -191,6 +191,8 @@ test("Optional CAD micro-interactions respect motion settings and keep numerical
     const trace=()=>page.locator("#cadMotionMark .motionTrace").evaluate(e=>getComputedStyle(e).animationName);
     assert.match(await trace(),/mfemWireSweep/);
     await page.click('[data-cad-tab="analysis"]');
+    await page.waitForFunction(()=>document.querySelector('[data-cad-tab="analysis"]').getAttribute("aria-selected")==="true");
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));
     assert.match(await motion(),/mfemRibbonReveal/);
     await page.click('[data-view="M"]');
     assert.match(await page.locator("#cadResults").evaluate(e=>getComputedStyle(e).animationName),/mfemResultReveal/);
@@ -240,6 +242,17 @@ test("Desktop glass chrome: rounded controls, smooth feedback, opaque canvas and
     await page.click("#cadExpandResults");
     await page.waitForFunction(()=>document.getElementById("cadResults").dataset.size==="normal");
     await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    await page.click('[data-cad-tab="sketch"]');
+    await page.waitForFunction(()=>document.getElementById("cadResults").hidden&&!document.documentElement.classList.contains("mfem-dock-transition"));
+    const initiallyExpanded=await page.locator("#modelPanelToggle").getAttribute("aria-expanded");
+    await page.click("#modelPanelToggle");
+    await page.waitForFunction((initial)=>document.getElementById("modelPanelToggle").getAttribute("aria-expanded")!==initial&&!document.documentElement.classList.contains("mfem-dock-transition"),initiallyExpanded);
+    await page.click("#modelPanelToggle");
+    await page.waitForFunction((initial)=>document.getElementById("modelPanelToggle").getAttribute("aria-expanded")===initial&&!document.documentElement.classList.contains("mfem-dock-transition"),initiallyExpanded);
+    await page.click('[data-cad-tab="analysis"]');
+    await page.waitForFunction(()=>document.querySelector('[data-cad-tab="analysis"]').getAttribute("aria-selected")==="true"&&!document.documentElement.classList.contains("mfem-dock-transition"));
+    await page.click('[data-view="stress"]');
     assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
     await page.click("#effects");
     assert.equal((await chrome()).headerAnimation,"none");

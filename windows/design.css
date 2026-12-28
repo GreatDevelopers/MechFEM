@@ -1182,3 +1182,36 @@
     overflow:hidden;
   }
 }
+
+/* Apply the same dock motion to the ribbon and model panel. Dialog reveals
+   remain nonblocking and use the same easing/duration. */
+@media screen and (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.mfem-dock-transition #workspaceRibbon:not([hidden]) {view-transition-name:mfem-command-ribbon}
+  html.mfem-dock-transition #modelPanel:not([hidden]) {view-transition-name:mfem-model-panel}
+  html.mfem-dock-transition::view-transition-group(mfem-command-ribbon),
+  html.mfem-dock-transition::view-transition-group(mfem-model-panel) {
+    animation-duration:.48s;
+    animation-timing-function:cubic-bezier(.22,.78,.22,1);
+  }
+  html.mfem-dock-transition::view-transition-image-pair(mfem-command-ribbon),
+  html.mfem-dock-transition::view-transition-image-pair(mfem-model-panel) {
+    border-radius:17px;
+    overflow:hidden;
+  }
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) dialog[open] {
+    animation:mfemVelvetDialog .48s cubic-bezier(.22,.78,.22,1);
+    transform-origin:50% 54%;
+  }
+}
+@keyframes mfemVelvetDialog {
+  from {opacity:.72;transform:translateY(10px) scale(.985)}
+  to {opacity:1;transform:none}
+}
+
+/* When the same sketch canvas merely changes its dock size, carry the new
+   snapshot through the movement instead of drawing two superimposed load
+   diagrams. An appearing/disappearing canvas still uses the normal fade. */
+@media screen and (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html.mfem-dock-transition::view-transition-old(mfem-sketch-dock):not(:only-child) {animation:none;opacity:0}
+  html.mfem-dock-transition::view-transition-new(mfem-sketch-dock):not(:only-child) {animation:none;opacity:1}
+}
