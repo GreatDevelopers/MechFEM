@@ -452,6 +452,8 @@ bridge?.addEventListener("message", (e) => {
   const request = pending;
   pending = null;
   const errors = {
+    offline: T("حل‌گر محلی در دسترس نیست. میزبان محلی را اجرا کنید؛ تحلیل استاتیکی دوبعدی همچنان در مرورگر قابل اجراست.", "Local solver unavailable. Start the local host; planar static analysis still works in the browser."),
+    busy: T("حل‌گر مشغول است؛ دوباره تلاش کنید.", "Solver is busy; try again."),
     geometry: T("مختصات، اعضای تکراری، مقطع و قیود را بررسی کنید.", "Check coordinates, duplicate members, section and restraints."),
     mechanism: T("مدل ناپایدار است. مهارها و اتصال اعضا را بررسی کنید.", "Unstable model. Check restraints and connectivity."),
     abaqus: T("مدل برای خروجی Abaqus مناسب نیست.", "The model is not suitable for this Abaqus export."),
@@ -479,7 +481,7 @@ bridge?.addEventListener("message", (e) => {
       "Check stability, restraints, mass and damping. Use positive damping at resonance.",
     ),
   };
-  if (e.data.error) request.reject(Error((errors[e.data.error] || errors.invalid)+(["dxf","abaqus"].includes(e.data.error)&&typeof e.data.detail==="string"?" "+e.data.detail:"")));
+  if (e.data.error) request.reject(Object.assign(Error((errors[e.data.error] || errors.invalid)+(["dxf","abaqus"].includes(e.data.error)&&typeof e.data.detail==="string"?" "+e.data.detail:"")),{code:e.data.error}));
   else request.resolve(e.data);
 });
 function modeShape(data) {
@@ -757,6 +759,11 @@ if (checking && bridge) {
     if (Math.abs(space.u[3][2] + 2.3077311e-5) > 1e-11) throw Error("space");
     const vibration3 = await engine({action:"space_modal", model:spaceExample("truss3"), rho:7850, count:6});
     if (vibration3.hz.length !== 3 || !(vibration3.hz[0] > 0) || vibration3.shapes[0][0].some(Boolean)) throw Error("space_modal");
+    // Confirm the packaged Python worker carries the shared analytical catalogue.
+    const verification = await engine({action:"verification",case:"cantilever-tip"});
+    if (verification.case !== "cantilever-tip" || verification.rows.length !== 4 ||
+        verification.rows.slice(0,3).some(r=>r.status!=="pass") ||
+        verification.rows[3].status!=="unsupported") throw Error("verification");
     // Exercise the real WebView2 PDF export without opening a Save dialog.
     replace(examples[7][1]);
     await engineeringReport("plane");

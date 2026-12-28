@@ -51,12 +51,9 @@ def beam_mesh_convergence(
     rates = []
 
     for n_elements in element_counts:
-        nodes = np.linspace(0.0, length, n_elements + 1)
-
-        elements = np.column_stack((
-            np.arange(n_elements),
-            np.arange(1, n_elements + 1)
-        ))
+        from .mesh import line_mesh
+        mesh = line_mesh(length, n_elements)
+        nodes, elements = mesh.nodes[:, 0], mesh.elements
 
         loads = np.zeros(2 * len(nodes))
 

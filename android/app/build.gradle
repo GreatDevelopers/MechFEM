@@ -7,12 +7,16 @@ android {
     compileSdk 35
     buildToolsVersion '35.0.0'
     buildFeatures { buildConfig true }
+    sourceSets {
+        main { assets.srcDir(rootProject.file('../dist/Android/assets')) }
+    }
     defaultConfig {
         applicationId 'org.mechfem.android'
         minSdk 24
         targetSdk 35
-        versionCode 10203
-        versionName '1.0.2'
+        versionCode 11002
+        versionName '1.1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         ndk { if (project.hasProperty('mechfemLegacy')) abiFilters 'armeabi-v7a', 'x86'; else if (project.hasProperty('mechfemArm64')) abiFilters 'arm64-v8a'; else abiFilters 'arm64-v8a', 'x86_64' }
     }
     buildTypes {
@@ -27,14 +31,40 @@ android {
     }
 }
 chaquopy {
+    sourceSets {
+        getByName('main') { srcDir(rootProject.file('../src')) }
+    }
     defaultConfig {
         version = project.hasProperty('mechfemLegacy') ? '3.11' : '3.13'
         if (project.hasProperty('mechfemPython')) buildPython project.property('mechfemPython')
         pip {
-            install (project.hasProperty('mechfemLegacy') ? 'numpy==1.26.2' : 'numpy==2.3.2')
+            // NumPy 2.6.0 provides official Android CPython 3.13 wheels with 16 KB ELF LOAD alignment.
+            // Keep the 32-bit engine pinned and optionally reuse a verified local wheelhouse.
+            if (!project.hasProperty('mechfemLegacy') && project.hasProperty('mechfemNumpyWheelhouse')) {
+                options('--find-links', project.property('mechfemNumpyWheelhouse').toString())
+            }
+            install (project.hasProperty('mechfemLegacy') ? 'numpy==1.26.2' : 'numpy==2.6.0')
         }
     }
 }
 dependencies {
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:core:1.6.1'
 }
+
+// Generate mobile resources from the shared composer, rather than track a
+// second copy. No release signing or build identity is changed here.
+def repoRoot = rootProject.file('..')
+def composePython = project.findProperty('mechfemComposePython') ?: project.findProperty('mechfemPython') ?: (System.getProperty('os.name').toLowerCase().contains('windows') ? 'python' : 'python3')
+def composeAndroidAssets = tasks.register('composeAndroidAssets', Exec) {
+    workingDir repoRoot
+    commandLine composePython.toString(), 'android/compose.py'
+    inputs.file(rootProject.file('compose.py'))
+    inputs.dir(rootProject.file('ui'))
+    inputs.dir(new File(repoRoot, 'windows'))
+    inputs.files(new File(repoRoot, 'src/mechfem/studio.html'), new File(repoRoot, 'src/mechfem/catalog.json'), new File(repoRoot, 'src/mechfem/units.json'), new File(repoRoot, 'src/mechfem/verification_cases.py'), new File(repoRoot, 'docs/windows.md'), new File(repoRoot, 'GUIDE-FA.md'), new File(repoRoot, 'pyproject.toml'), new File(repoRoot, 'LICENSE'))
+    outputs.dir(new File(repoRoot, 'dist/Android/assets'))
+}
+tasks.named('preBuild').configure { dependsOn(composeAndroidAssets) }

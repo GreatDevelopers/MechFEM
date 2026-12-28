@@ -223,3 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 /windows/mark.ico
+
+# Reproducible, reviewed external benchmark evidence
+!benchmarks/external/evidence/*.log

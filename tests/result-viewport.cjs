@@ -45,7 +45,7 @@ for(const [width,height,file] of [[390,844,"studio.html"],[820,1180,"english.htm
   const p=await b.newPage({viewport:{width,height},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
   const errors=[];p.on("pageerror",e=>errors.push(e.stack||e.message));
   await p.addInitScript(()=>{window.AndroidMechFEM={message(){},save(){},contact(){},hasFont(){return false},chooseFont(){},print(){},open(){}}});
-  await p.goto(pathToFileURL(path.resolve(__dirname,"../android/app/src/main/assets/ui/"+file)).href);
+  await p.goto(pathToFileURL(path.resolve(__dirname,"../dist/Android/assets/ui/"+file)).href);
   await p.click("#begin");await p.evaluate(()=>replace(model("beam",[node(0,0,3),node(2,0,0,0,-10)],[bar(0,1)])));
   assert.equal(await p.locator("body").evaluate(e=>e.classList.contains("android-app")),true);
   await p.click("#mobileResults");await p.waitForTimeout(100);

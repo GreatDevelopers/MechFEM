@@ -1,11 +1,12 @@
-"""Android JSON adapter for the exact MechFEM 1.0.1 engine."""
+"""Android JSON adapter for the shared MechFEM numerical bridge."""
 import json
-from engine import Engine
+import os
+
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+from mechfem._bridge import Engine, OFFLINE_ACTIONS
 
 _engine = Engine()
-_ALLOWED = frozenset(("abaqus_write", "dxf_read", "dxf_write", "shell",
-                      "plate", "space", "buckle", "space_modal",
-                      "nonlinear_truss", "modal", "sweep", "transient"))
+_ALLOWED = OFFLINE_ACTIONS
 
 def respond(raw):
     if not isinstance(raw, str) or len(raw) > 6_000_000:

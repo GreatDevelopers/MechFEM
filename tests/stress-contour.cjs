@@ -7,7 +7,7 @@ const path=require("node:path");
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 const pages=[
  "dist/Windows/ui/english.html","dist/Windows/ui/studio.html",
- "android/app/src/main/assets/ui/english.html","android/app/src/main/assets/ui/studio.html",
+ "dist/Android/assets/ui/english.html","dist/Android/assets/ui/studio.html",
 ];
 for(const file of pages)test("Pointwise stress scale "+file,async()=>{
  const browser=await launchBrowser();

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from mechfem import _bridge as shared_bridge
 
 
 spec = importlib.util.spec_from_file_location(
@@ -97,7 +98,7 @@ def test_worker_reuses_only_successful_results(monkeypatch):
             raise ValueError("parameters")
         return {"value": data["frequency"]}
 
-    monkeypatch.setattr(engine, "calculate", solve)
+    monkeypatch.setattr(shared_bridge, "calculate", solve)
     worker = engine.Engine()
     for i in [5, 5, 6, -1, -1, 5]:
         result = json.loads(worker.respond(json.dumps(dict(request(), frequency=i))))
@@ -110,7 +111,7 @@ def test_worker_reuses_only_successful_results(monkeypatch):
 
 def test_worker_enforces_size_and_count_limits(monkeypatch):
     import json
-    monkeypatch.setattr(engine, "calculate", lambda d: {"n": d["n"]})
+    monkeypatch.setattr(shared_bridge, "calculate", lambda d: {"n": d["n"]})
     for limit in [1, 47, 2048]:
         worker = engine.Engine(limit=limit)
         for n in range(30):

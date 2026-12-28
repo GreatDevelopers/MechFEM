@@ -1,11 +1,15 @@
 """Package the local sketch UI in two languages for the Windows shell."""
 from pathlib import Path
+import argparse
 import json
 import re
+import runpy
 from version import read_version
 
 root = Path(__file__).resolve().parent
-out = root.parent / "dist/Windows/ui"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=root.parent / "dist/Windows/ui")
+out = parser.parse_args().output.resolve()
 out.mkdir(parents=True, exist_ok=True)
 (out/"version.js").write_text("const APP_VERSION = " + json.dumps(read_version()) + ";\n", encoding="utf-8")
 base = (root.parent/"src/mechfem/studio.html").read_text(encoding="utf8")
@@ -40,7 +44,7 @@ for en in (False, True):
     text = text.replace('<button id="help">',buttons+'<button id="help">')
     text = text.replace('</head>', '<link rel="stylesheet" href="atelier.css">'
                         '<link rel="stylesheet" href="appearance.css">'
-                        '<link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="materials.css"><link rel="stylesheet" href="learn.css">'
+                        '<link rel="stylesheet" href="extras.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="materials.css"><link rel="stylesheet" href="learn.css"><link rel="stylesheet" href="verification.css">'
                         '<script src="appearance.js"></script></head>')
     text = text.replace('<span class="tag" id="kind"></span>',
         '<span class="tag" id="kind"></span><span class="spacer"></span>'
@@ -55,19 +59,19 @@ for en in (False, True):
         '<button id="catalog">'+label("کتابخانه","Library")+'</button>'
         '<button id="units">'+label("واحدها","Units")+'</button>'
         '<button id="exchange">'+label("تبادل فایل","Exchange")+'</button>'
-        '<button id="support">'+label("پشتیبانی","Support")+'</button></div>')
+        '<button id="verification">'+label("مرکز صحت‌سنجی","Verification center")+'</button><button id="support">'+label("پشتیبانی","Support")+'</button></div>')
     text = text.replace('<main>', '<main id="workspace">')
     text = text.replace('</main>', '''</main>
     <footer>''' + label("طراحی نرم‌افزار و دایرکتور","Software Designer & Director") + ''' · <b>امیرمسعود هادی</b> · <b dir="ltr">AmirMasouD Hadi</b></footer>
     <dialog id="guide"><button id="close">×</button><div id="guideContent"></div></dialog>
     <dialog id="photoDialog"></dialog><dialog id="problem"></dialog><dialog id="dynamics"></dialog>''')
-    text = text.replace('</body>','<script src="version.js"></script><script src="desktop.js"></script><script src="layout.js"></script><script src="photo.js"></script><script src="extras.js"></script><script src="updates.js"></script><script src="draft.js"></script><script src="report.js"></script><script src="solid.js"></script><script src="catalog-data.js"></script><script src="catalog.js"></script><script src="profile.js"></script><script src="units-data.js"></script><script src="units.js"></script><script src="interchange.js"></script><script src="abaqus.js"></script><script src="space.js"></script><script src="loadcases.js"></script><script src="influence.js"></script><script src="fatigue.js"></script><script src="nonlinear.js"></script><script src="plate.js"></script><script src="shell.js"></script><script src="strength.js"></script><script src="materials.js"></script><script src="member-stress.js"></script><script src="academy.js"></script><script src="learn.js"></script><script src="help-data.js"></script><script src="help.js"></script><script src="workspace.js"></script></body>')
+    text = text.replace('</body>','<script src="version.js"></script><script src="desktop.js"></script><script src="layout.js"></script><script src="photo.js"></script><script src="extras.js"></script><script src="updates.js"></script><script src="draft.js"></script><script src="report.js"></script><script src="solid.js"></script><script src="catalog-data.js"></script><script src="catalog.js"></script><script src="profile.js"></script><script src="units-data.js"></script><script src="units.js"></script><script src="interchange.js"></script><script src="abaqus.js"></script><script src="space.js"></script><script src="loadcases.js"></script><script src="influence.js"></script><script src="fatigue.js"></script><script src="nonlinear.js"></script><script src="plate.js"></script><script src="shell.js"></script><script src="strength.js"></script><script src="materials.js"></script><script src="member-stress.js"></script><script src="academy.js"></script><script src="learn.js"></script><script src="help-data.js"></script><script src="help.js"></script><script src="verification-data.js"></script><script src="verification.js"></script><script src="workspace.js"></script></body>')
     # Fail the build rather than ship a panel script whose launcher is missing.
-    for launcher in ("theme", "effects", "appearanceSettings", "home", "photo", "ask", "vibrate", "language", "buckle", "space3", "loadCases", "influence", "fatigue", "nonlinear", "plate", "shell", "catalog", "units", "exchange", "support"):
+    for launcher in ("theme", "effects", "appearanceSettings", "home", "photo", "ask", "vibrate", "language", "buckle", "space3", "loadCases", "influence", "fatigue", "nonlinear", "plate", "shell", "catalog", "units", "exchange", "verification", "support"):
         if text.count(f'id="{launcher}"') != 1:
             raise RuntimeError(f"Expected exactly one {launcher} launcher in composed UI")
     (out/("english.html" if en else "studio.html")).write_text(text,encoding="utf8")
-for asset in ["atelier.css","appearance.css","appearance.js","desktop.js","layout.js","photo.js","extras.js","updates.js","space.js","loadcases.js","influence.js","fatigue.js","nonlinear.js","plate.js","shell.js","catalog.js","profile.js","units.js","interchange.js","abaqus.js","extras.css","design.css","draft.js","report.js","solid.js","strength.js","materials.js","member-stress.js","materials.css","academy.js","learn.js","learn.css","help.js","workspace.js"]:
+for asset in ["atelier.css","appearance.css","appearance.js","desktop.js","layout.js","photo.js","extras.js","updates.js","space.js","loadcases.js","influence.js","fatigue.js","nonlinear.js","plate.js","shell.js","catalog.js","profile.js","units.js","interchange.js","abaqus.js","extras.css","design.css","draft.js","report.js","solid.js","strength.js","materials.js","member-stress.js","materials.css","academy.js","learn.js","learn.css","help.js","verification.js","verification.css","workspace.js"]:
     (out/asset).write_bytes((root/asset).read_bytes())
 
 (out/"catalog-data.js").write_text("const CATALOG_DATA = "+json.dumps(json.loads((root.parent/"src/mechfem/catalog.json").read_text(encoding="utf8")),ensure_ascii=False)+";\n",encoding="utf8")
@@ -100,3 +104,5 @@ for topic in manual["fa"]:
     for key in ("title", "body"):
         topic[key] = re.sub(r"\u0647\u0654|\u06c0|\u0647\u200c\u064a", "ه‌ی", topic[key])
 (out/"help-data.js").write_text("const HELP_DATA="+json.dumps(manual,ensure_ascii=False)+";\n",encoding="utf-8")
+
+(out/"verification-data.js").write_text("const VERIFICATION_CASES="+json.dumps(runpy.run_path(str(root.parent/"src/mechfem/verification_cases.py"))["CASES"],ensure_ascii=False)+";\n",encoding="utf-8")

@@ -52,7 +52,13 @@ function attachSplitLayout({container,sidebar,toolbar,key,redraw,minimum=180,def
       e.preventDefault();setWidth(e.key==="Home"?minimum:maxWidth());
     }
   };
-  button.onclick=()=>{collapsed=!collapsed;localStorage.setItem(prefix+"collapsed",collapsed?"yes":"no");show();};
+  button.onclick=e=>{
+    const change=()=>{collapsed=!collapsed;localStorage.setItem(prefix+"collapsed",collapsed?"yes":"no");show();};
+    // Programmatic actions stay synchronous (e.g. select a member and focus
+    // its property field); only an actual desktop click gets the snapshot.
+    if(key==="model"&&e.isTrusted&&typeof window.mechfemSmoothDock==="function")window.mechfemSmoothDock(change);
+    else change();
+  };
   setWidth(width,false);show();
   return {toggle:()=>button.click()};
 }

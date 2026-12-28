@@ -1,0 +1,63 @@
+{
+  "external": "CalculiX 2.20",
+  "triangle": {
+    "mechfem_u_m": [
+      0.0,
+      0.0,
+      0.0005,
+      0.0,
+      0.00025,
+      -0.0009571067811865477
+    ],
+    "calculix_u_m": [
+      -2.646978e-23,
+      5.293956e-23,
+      0.0005,
+      0.0,
+      0.00025,
+      -0.0009571068
+    ],
+    "max_abs_displacement_difference_m": 1.8813452315122325e-11,
+    "mechfem_support_Fy_N": [
+      5000.0,
+      5000.0
+    ],
+    "calculix_support_Fy_N": [
+      5000.0,
+      5000.0
+    ]
+  },
+  "solid_beam": {
+    "model": "C3D8I; distinct continuum model compared to Euler-Bernoulli line beam; not a same-element equivalence test",
+    "mechfem_tip_displacement_mm": -0.38095238095238104,
+    "mechfem_support_force_N": 200.0,
+    "mechfem_support_moment_Nmm": 20000.00000000001,
+    "refinement": [
+      {
+        "longitudinal_elements": 10,
+        "nodes": 99,
+        "cells": 40,
+        "tip_traction_weighted_displacement_mm": -0.374836775,
+        "support_force_N": 199.99990000000003,
+        "support_moment_Nmm": 20000.0
+      },
+      {
+        "longitudinal_elements": 20,
+        "nodes": 189,
+        "cells": 80,
+        "tip_traction_weighted_displacement_mm": -0.378786525,
+        "support_force_N": 199.99996,
+        "support_moment_Nmm": 20000.0
+      },
+      {
+        "longitudinal_elements": 40,
+        "nodes": 369,
+        "cells": 160,
+        "tip_traction_weighted_displacement_mm": -0.38043575,
+        "support_force_N": 200.00003000000004,
+        "support_moment_Nmm": 20000.0
+      }
+    ],
+    "finest_relative_difference": 0.0013561562500001912
+  }
+}

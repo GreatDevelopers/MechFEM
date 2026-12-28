@@ -1,5 +1,6 @@
 """Corotational pin-jointed bars with elastic or elastoplastic axial law."""
 import numpy as np
+from ._linalg import checked_cholesky
 from .plasticity import uniaxial_return_mapping
 
 
@@ -116,7 +117,7 @@ def solve_nonlinear_truss(nodes, elements, E, A, loads, fixed_dofs, *, steps=20,
         k=K[np.ix_(free,free)]; diag=np.diag(k)
         if np.any(diag <= 0):raise np.linalg.LinAlgError("Nonpositive tangent")
         scale=np.sqrt(diag); ks=k/scale[:,None]/scale
-        L=np.linalg.cholesky(ks)
+        L=checked_cholesky(ks)
         if np.min(np.diag(L))<1e-6:raise np.linalg.LinAlgError("Near mechanism")
         return scale,L
     def norm(r):return float(np.max(np.abs(r))) if len(r) else 0.

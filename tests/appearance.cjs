@@ -191,6 +191,8 @@ test("Optional CAD micro-interactions respect motion settings and keep numerical
     const trace=()=>page.locator("#cadMotionMark .motionTrace").evaluate(e=>getComputedStyle(e).animationName);
     assert.match(await trace(),/mfemWireSweep/);
     await page.click('[data-cad-tab="analysis"]');
+    await page.waitForFunction(()=>document.querySelector('[data-cad-tab="analysis"]').getAttribute("aria-selected")==="true");
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));
     assert.match(await motion(),/mfemRibbonReveal/);
     await page.click('[data-view="M"]');
     assert.match(await page.locator("#cadResults").evaluate(e=>getComputedStyle(e).animationName),/mfemResultReveal/);
@@ -202,6 +204,70 @@ test("Optional CAD micro-interactions respect motion settings and keep numerical
     assert.equal(await motion(),"none");
     assert.equal(await trace(),"none");
     assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R])),before);
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+});
+
+test("Desktop glass chrome: rounded controls, smooth feedback, opaque canvas and mobile isolation", async()=>{
+  const browser=await launchBrowser();
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:900},colorScheme:"dark",reducedMotion:"no-preference"});
+    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await page.goto(pathToFileURL(path.resolve(__dirname,"../dist/Windows/ui/english.html")).href);
+    if(await page.locator("#begin").isVisible())await page.click("#begin");
+    await page.selectOption("#preset","0");
+    await page.click('[data-view="stress"]');
+    const before=await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks]));
+    const chrome=()=>page.evaluate(()=>({
+      button:getComputedStyle(document.querySelector("#cadResultToolbar button")).borderRadius,
+      stage:getComputedStyle(document.getElementById("stage")).backdropFilter,
+      toolbar:getComputedStyle(document.getElementById("cadResultToolbar")).backdropFilter,
+      radius:getComputedStyle(document.getElementById("cadResults")).borderRadius,
+      headerAnimation:getComputedStyle(document.getElementById("cadResultTitle")).animationName,
+      overflows:document.documentElement.scrollWidth>innerWidth
+    }));
+    let state=await chrome();
+    assert.equal(state.button,"999px");
+    assert.equal(state.radius,"19px");
+    assert.equal(await page.locator("body > header").evaluate(e=>getComputedStyle(e).borderRadius),"21px");
+    assert.equal(await page.locator("#cadResultBody .metrics div").first().evaluate(e=>getComputedStyle(e).borderRadius),"14px");
+    assert.equal(state.stage,"none");
+    assert.match(state.toolbar,/blur\(14px\)/);
+    assert.match(state.headerAnimation,/mfemGlassHeader/);
+    assert.equal(state.overflows,false);
+    assert.equal(await page.locator("#cadResultToolbar button").first().evaluate(e=>getComputedStyle(e).transitionDuration.split(",")[0]),"0.285s");
+    await page.click("#cadExpandResults");
+    await page.waitForFunction(()=>document.getElementById("cadResults").dataset.size==="expanded");
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));
+    await page.click("#cadExpandResults");
+    await page.waitForFunction(()=>document.getElementById("cadResults").dataset.size==="normal");
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    await page.click('[data-cad-tab="sketch"]');
+    await page.waitForFunction(()=>document.getElementById("cadResults").hidden&&!document.documentElement.classList.contains("mfem-dock-transition"));
+    const initiallyExpanded=await page.locator("#modelPanelToggle").getAttribute("aria-expanded");
+    await page.click("#modelPanelToggle");
+    await page.waitForFunction((initial)=>document.getElementById("modelPanelToggle").getAttribute("aria-expanded")!==initial&&!document.documentElement.classList.contains("mfem-dock-transition"),initiallyExpanded);
+    await page.click("#modelPanelToggle");
+    await page.waitForFunction((initial)=>document.getElementById("modelPanelToggle").getAttribute("aria-expanded")===initial&&!document.documentElement.classList.contains("mfem-dock-transition"),initiallyExpanded);
+    await page.click('[data-cad-tab="analysis"]');
+    await page.waitForFunction(()=>document.querySelector('[data-cad-tab="analysis"]').getAttribute("aria-selected")==="true"&&!document.documentElement.classList.contains("mfem-dock-transition"));
+    await page.click('[data-view="stress"]');
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    await page.click("#effects");
+    assert.equal((await chrome()).headerAnimation,"none");
+    await page.click("#effects");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal((await chrome()).headerAnimation,"none");
+    await page.click("#theme");
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    await page.click("#language");
+    await page.waitForURL("**/studio.html");
+    assert.equal((await chrome()).button,"999px");
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    const mobile=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+    await mobile.goto(pathToFileURL(path.resolve(__dirname,"../dist/Android/assets/ui/english.html")).href);
+    assert.notEqual(await mobile.locator("#cadResultToolbar button").first().evaluate(e=>getComputedStyle(e).borderRadius),"999px");
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
 });

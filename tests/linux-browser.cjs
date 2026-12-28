@@ -1,0 +1,71 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const {launchBrowser}=require("./browser.cjs");
+const {spawn}=require("node:child_process");
+const path=require("node:path");
+const fs=require("node:fs");
+test("Actual Linux server: bilingual UI, stress, Python modal, project download and import", async()=>{
+  const root=path.resolve(__dirname,"..");
+  const child=spawn(process.env.PYTHON||"python3",[path.join(root,"linux/launch.py"),"--port","0","--no-browser"],{cwd:root,env:process.env});
+  let browser;
+  try {
+    const origin=await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error("Host did not start")),20000);
+      child.stdout.on("data",chunk=>{const m=String(chunk).match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);resolve(m[0]);}});
+      child.on("exit",code=>{clearTimeout(timer);reject(Error("Host exited "+code));});
+      child.on("error",reject);
+    });
+    browser=await launchBrowser();
+    const page=await browser.newPage({viewport:{width:1366,height:850},reducedMotion:"reduce",acceptDownloads:true});
+    const errors=[],external=[];
+    page.on("pageerror",err=>errors.push(err.message));
+    page.on("request",r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+"/"))external.push(r.url())});
+    await page.goto(origin+"/english.html");
+    if(await page.locator("#begin").isVisible())await page.click("#begin");
+    const result=await page.evaluate(async()=>{
+      replace(model("beam",[node(0,0,3),node(2,0,0,0,-10)],[bar(0,1)]));
+      const modal=await engine({action:"modal",model:m,rho:7850});
+      return {stress:ans.peaks.stress, n:modal.hz.length, frequency:modal.hz[0]};
+    });
+    assert.ok(result.n>0&&result.frequency>0);
+    assert.ok(Math.abs(result.stress-25)<1e-6);
+    await page.click('[data-view="stress"]');
+    assert.ok(await page.locator("#board line[data-stress-member]").count()>0);
+    const out=process.env.MECHFEM_SCREENSHOTS;
+    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,"MechFEM-Linux-English.png")});}
+    await page.evaluate(()=>$("vibrate").click());
+    await page.click("#calculate");
+    await page.waitForSelector("#modeTable tbody tr");
+    assert.ok(await page.locator("#modeTable tbody tr").count()>0);
+    if(out)await page.screenshot({path:path.join(out,"MechFEM-Linux-Modes.png")});
+    await page.keyboard.press("Escape");
+    const previous=await page.evaluate(()=>JSON.stringify(m));
+    const downloadPromise=page.waitForEvent("download");
+    await page.evaluate(()=>$("save").click());
+    const download=await downloadPromise;
+    assert.equal(download.suggestedFilename(),"MechFEM.mfem");
+    const file=await download.path();
+    assert.ok(fs.statSync(file).size>100);
+    await page.locator("#file").setInputFiles(file);
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(()=>JSON.stringify(m)),previous);
+    await page.evaluate(()=>$("print").click());
+    await page.waitForFunction(()=>document.querySelector("#toWord") && !document.querySelector("#toWord").disabled);
+    const wordPromise=page.waitForEvent("download");
+    await page.click("#toWord");
+    const word=await wordPromise;
+    assert.equal(word.suggestedFilename(),"MechFEM-report.docx");
+    assert.equal(await word.failure(),null);
+    await page.keyboard.press("Escape");
+    await page.click("#language");
+    await page.waitForURL("**/studio.html");
+    assert.equal(await page.locator("html").getAttribute("lang"),"fa");
+    assert.equal(await page.evaluate(()=>m.nodes.length),2);
+    await page.evaluate(()=>$("photo").click());
+    assert.match(await page.locator("#photoDialog").textContent(),/لینوکس/);
+    await page.keyboard.press("Escape");
+    if(out)await page.screenshot({path:path.join(out,"MechFEM-Linux-Persian.png")});
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(external,[]);
+  } finally {if(browser)await browser.close();child.kill("SIGINT");}
+});

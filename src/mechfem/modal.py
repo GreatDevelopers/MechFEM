@@ -1,5 +1,6 @@
 
 import numpy as np
+from ._linalg import checked_cholesky
 
 
 def modal_analysis(
@@ -82,7 +83,7 @@ def modal_analysis(
     Mff = M[np.ix_(free_dofs, free_dofs)]
 
     try:
-        L = np.linalg.cholesky(Mff)
+        L = checked_cholesky(Mff)
 
         left = np.linalg.solve(L, Kff)
 

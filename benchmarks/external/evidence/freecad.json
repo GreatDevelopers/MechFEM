@@ -1,0 +1,14 @@
+[1798494813.960395] [cb81d989a43f:22   :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+{
+  "freecad_version": [
+    "1",
+    "0",
+    "0",
+    "",
+    "https://code.launchpad.net/~vcs-imports/freecad/trunk",
+    "2026/08/25 11:49:11"
+  ],
+  "volume_mm3": 9999.999999999998,
+  "fem_nodes": 369,
+  "fem_volume_elements": 160
+}

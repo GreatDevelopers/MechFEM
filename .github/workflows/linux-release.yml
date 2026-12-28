@@ -1,0 +1,82 @@
+name: Linux x86_64 release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_version:
+        description: Exact package version
+        type: string
+        required: true
+      publish:
+        description: Publish verified portable archive
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: linux-release-${{ inputs.expected_version }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate version and prerequisites
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          test "$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" = "$EXPECTED_VERSION"
+          test -f "releases/linux-v$EXPECTED_VERSION.md"
+          python -m pip install -e ".[test,visualization]" numpy==2.5.5 pyinstaller==6.22.3
+          python -m pytest -q
+          npm install --no-save --package-lock=false playwright-core@1.66.1
+          npx playwright-core install --with-deps chromium
+      - name: Build and verify portable archive
+        env:
+          VERSION: ${{ inputs.expected_version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/release-linux
+          folder="$RUNNER_TEMP/MechFEM-Linux-x86_64"
+          python linux/build_portable.py --output "$folder"
+          (cd "$folder" && sha256sum -c SHA256SUMS)
+          tar -C "$RUNNER_TEMP" -czf "dist/release-linux/MechFEM-Linux-$VERSION-x86_64.tar.gz" MechFEM-Linux-x86_64
+          mkdir -p "$RUNNER_TEMP/verify-extracted" "$RUNNER_TEMP/portable-home"
+          tar -C "$RUNNER_TEMP/verify-extracted" -xzf "dist/release-linux/MechFEM-Linux-$VERSION-x86_64.tar.gz"
+          extracted="$RUNNER_TEMP/verify-extracted/MechFEM-Linux-x86_64"
+          (cd "$extracted" && sha256sum -c SHA256SUMS)
+          env -i HOME="$RUNNER_TEMP/portable-home" PATH=/usr/bin:/bin LANG=C.UTF-8 "$extracted/MechFEM" --cli capabilities > "$RUNNER_TEMP/capabilities.json"
+          python -c 'import json,sys; assert len(json.load(open(sys.argv[1]))["actions"])==23' "$RUNNER_TEMP/capabilities.json"
+          env -i HOME="$RUNNER_TEMP/portable-home" PATH=/usr/bin:/bin LANG=C.UTF-8 "$extracted/MechFEM" --cli analyze "$PWD/examples/api/cantilever-static.json" > "$RUNNER_TEMP/static.json"
+          export BROWSER_EXECUTABLE="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          export MECHFEM_PORTABLE_EXECUTABLE="$extracted/MechFEM" MECHFEM_PORTABLE_HOME="$RUNNER_TEMP/portable-home"
+          node --test tests/pwa-browser.cjs
+          (cd dist/release-linux && sha256sum *.tar.gz > SHA256SUMS.txt)
+          cp "releases/linux-v$VERSION.md" dist/release-linux/RELEASE-NOTES.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x86_64
+          path: dist/release-linux/
+          if-no-files-found: error
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-x86_64
+          path: candidate
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.expected_version }}
+        run: |
+          gh release create "linux-v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MechFEM $VERSION · Linux x86_64" --notes-file candidate/RELEASE-NOTES.md candidate/*.tar.gz candidate/SHA256SUMS.txt

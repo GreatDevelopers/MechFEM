@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible software defect or unexpected engineering result.
+title: '[Bug]: '
+body:
+  - type: input
+    id: version
+    attributes:
+      label: MechFEM version and OS
+      placeholder: 1.0.2, Windows 11 / Android 14 / Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal non-sensitive .mfem project or code example, if possible. Do not share private models or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result or error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and independent reference
+      description: For solver results, include units, sign conventions, reference value and tolerances.
+    validations:
+      required: true

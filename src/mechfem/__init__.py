@@ -1,3 +1,5 @@
+from .analysis import run_analysis, describe_api, validate_model
+from .mesh import Mesh, line_mesh, rectangular_mesh, cylindrical_surface_mesh, folded_surface_mesh
 
 from .advanced import solve_space, buckling_2d
 from .load_cases import solve_load_combinations
@@ -56,6 +58,8 @@ from .damping import (
 )
 
 __all__ = [
+    "run_analysis", "describe_api", "validate_model",
+    "Mesh", "line_mesh", "rectangular_mesh", "cylindrical_surface_mesh", "folded_surface_mesh",
     "solve_space",
     "solve_load_combinations",
     "beam_influence",

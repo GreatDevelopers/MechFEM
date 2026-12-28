@@ -9,3 +9,7 @@ Contributions that improve numerical reproducibility, usability, documentation a
 5. Keep generated binaries and private credentials out of commits. Use pull requests and explain the tests and any limitations.
 
 Report bugs with the software version, OS, steps, expected and actual output, and a minimal non-sensitive project file. Do not include personal or confidential engineering files.
+
+Use the [development roadmap](ROADMAP.md) for planned work and the [downloadable `.mfem` examples](examples/projects/) for reproducible model reports. When a report involves an engineering result, attach the smallest model that reproduces it and identify an independent reference.
+
+Use `src/mechfem` as the sole Python package source and keep platform-specific adapters separate. Generate shared desktop and mobile UI with `python windows/compose.py` and `python android/compose.py`; do not commit generated Android assets. Run the existing browser tests against the composed UI for both platforms.

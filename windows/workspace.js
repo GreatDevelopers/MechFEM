@@ -9,7 +9,7 @@
     ["model",T("پروژه","Model"),["photo","ask","recovery","catalog","units","exchange"]],
     ["analysis",T("تحلیل","Analysis"),["space3","buckle","vibrate","loadCases","influence"]],
     ["advanced",T("پیشرفته","Advanced"),["fatigue","nonlinear","plate","shell"]],
-    ["learn",T("آموزش و راهنما","Learn & Help"),["strength","learn"]]
+    ["learn",T("آموزش و راهنما","Learn & Help"),["strength","learn","verification"]]
   ];
   const appearance=document.querySelector("body>header .appearance"),supportGroup=document.createElement("div");
   supportGroup.id="topSupportGroup";supportGroup.setAttribute("role","group");supportGroup.setAttribute("aria-label",T("راه‌های پشتیبانی","Support channels"));
@@ -59,7 +59,10 @@
     const button=document.createElement("button");button.type="button";button.dataset.cadTab=key;
     button.textContent=label;button.setAttribute("role","tab");button.id="cadTab-"+key;button.setAttribute("aria-controls",panes.get(key).id);
     panes.get(key).setAttribute("role","tabpanel");panes.get(key).setAttribute("aria-labelledby",button.id);
-    button.onclick=()=>showCommands(key);tabs.append(button);
+    button.onclick=e=>{
+      const change=()=>{showCommands(key);if(key==="sketch")openSketch();};
+      if(e.isTrusted)smoothDock(change,false);else change();
+    };tabs.append(button);
   }
   tabs.addEventListener("keydown",e=>{
     if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
@@ -75,7 +78,10 @@
   const setRibbon=collapsed=>{ribbon.hidden=collapsed;toggle.setAttribute("aria-expanded",String(!collapsed));
     toggle.textContent=collapsed?T("ابزارها","Tools"):T("جمع کردن","Collapse");};
   setRibbon(localStorage.getItem(preference)==="yes");
-  toggle.onclick=()=>{setRibbon(!ribbon.hidden);localStorage.setItem(preference,ribbon.hidden?"yes":"no");};
+  toggle.onclick=e=>{
+    const change=()=>{setRibbon(!ribbon.hidden);localStorage.setItem(preference,ribbon.hidden?"yes":"no");};
+    if(e.isTrusted)smoothDock(change,false);else change();
+  };
   showCommands("sketch");
   // A real command search: commands remain the original controls; a search
   // result opens its tab and invokes the same handler, never a new solver.
@@ -282,12 +288,14 @@
   function resultFeedback(){
     if(document.documentElement.dataset.motion!=="on"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     requestAnimationFrame(()=>{
-      if(resultsCard.hidden)return;
+      if(resultsCard.hidden||document.documentElement.dataset.motion!=="on"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const desktop=!document.querySelector('link[href="android-mobile.css"]')&&matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)").matches;
       const items=[body,...metric.querySelectorAll("div")];
       items.forEach((el,i)=>{
         el.getAnimations().filter(a=>a.id==="feedback").forEach(a=>a.cancel());
-        const frames=i===0?[{opacity:.1,transform:"translateY(10px)"},{opacity:1,transform:"none"}]:[{opacity:.15,transform:"translateY(7px)"},{opacity:1,transform:"none"}];
-        const a=el.animate(frames,{duration:i===0?430:360,delay:i===0?0:(i-1)*48,easing:"cubic-bezier(.18,.8,.24,1)"});
+        const frames=desktop?[{opacity:.78,transform:i===0?"none":"translateY(3px)"},{opacity:1,transform:"none"}]:
+          i===0?[{opacity:.1,transform:"translateY(10px)"},{opacity:1,transform:"none"}]:[{opacity:.15,transform:"translateY(7px)"},{opacity:1,transform:"none"}];
+        const a=el.animate(frames,{duration:desktop?(i===0?368:390):(i===0?430:360),delay:i===0?0:(i-1)*(desktop?40:48),easing:"cubic-bezier(.18,.8,.24,1)"});
         a.id="feedback";
       });
     });
@@ -318,8 +326,38 @@
   }
   function closeStress(){$("memberStress").open=false;body.dataset.stress="false";resultCaption();}
   function openSketch(){closeStress();setResultSize("collapsed");}
-  expand.onclick=()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();};
-  collapse.onclick=()=>{if(resultsCard.dataset.size==="collapsed"){setResultSize("normal");focusResults();}else openSketch();};
+  // Snapshot-based desktop dock transitions: the real viewport remains
+  // correctly laid out and interactive. The animation never changes FE data
+  // or interpolates a physical result. Older WebViews use the direct layout.
+  let dockTransition=null,dockEpoch=0;
+  function smoothDock(change,refit=true){
+    const root=document.documentElement;
+    const epoch=++dockEpoch;
+    if(dockTransition){dockTransition.skipTransition();dockTransition=null;}
+    const enabled=root.dataset.motion==="on"&&!document.querySelector('link[href="android-mobile.css"]')&&
+      matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches&&
+      typeof document.startViewTransition==="function";
+    if(!enabled){root.classList.remove("mfem-dock-transition","mfem-result-transition");change();return;}
+    root.classList.add("mfem-dock-transition");
+    root.classList.toggle("mfem-result-transition",refit);
+    let applied=false;
+    const update=()=>{
+      if(epoch!==dockEpoch||applied)return;
+      applied=true;change();
+      if(refit&&m&&svg.clientWidth>150&&svg.clientHeight>120){fit();draw();}
+    };
+    try{
+      const animation=document.startViewTransition(update);
+      dockTransition=animation;
+      animation.updateCallbackDone.catch(()=>update());
+      animation.finished.catch(()=>{}).finally(()=>{
+        if(epoch===dockEpoch){root.classList.remove("mfem-dock-transition","mfem-result-transition");dockTransition=null;}
+      });
+    }catch(_){update();root.classList.remove("mfem-dock-transition","mfem-result-transition");}
+  }
+  window.mechfemSmoothDock=change=>smoothDock(change,false);
+  expand.onclick=()=>smoothDock(()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();});
+  collapse.onclick=()=>smoothDock(()=>{if(resultsCard.dataset.size==="collapsed"){setResultSize("normal");focusResults();}else openSketch();});
   $("msOpen").addEventListener("click",()=>{setResultSize("expanded");body.dataset.stress="true";body.scrollTop=0;caption.textContent=T("تنش نقطه‌ای و دایره مور","Point stress & Mohr circle");resultFeedback();focusResults();},true);
   $("memberStress").addEventListener("toggle",()=>{body.dataset.stress=String($("memberStress").open);body.scrollTop=0;resultCaption();});
   $("blank").addEventListener("click",openSketch,true);
@@ -329,7 +367,6 @@
     if(!e.target.closest("[data-view]"))return;
     closeStress();setResultSize(resultsCard.dataset.size==="expanded"?"expanded":"normal");body.scrollTop=0;resultCaption();resultFeedback();focusResults();
   });
-  tabs.addEventListener("click",e=>{if(e.target.closest('[data-cad-tab="sketch"]'))openSketch();});
   tools.addEventListener("click",e=>{if(e.target.closest('[data-tool="line"],[data-tool="split"]'))openSketch();});
   setResultSize("collapsed");
   const status=document.createElement("span");status.id="cadSolveState";status.setAttribute("role","status");info.prepend(status);
