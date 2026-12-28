@@ -5,7 +5,7 @@ following distinguishes shipped development features from continuing work.
 
 | Recommendation | Implemented | Further work |
 |---|---|---|
-| Preserve community discussion | GitHub Discussions and Issues available; issue templates and contributor guidance | Encourage Q&A and proposals, maintain triage |
+| Preserve community discussion | GitHub Discussions and Issues available; pinned welcome, issue templates and contributor guidance | Encourage Q&A and proposals, maintain triage |
 | Roadmap | [Roadmap](../ROADMAP.md) and explicit release scope | Review priorities and update regularly |
 | Modular architecture | Canonical Python core and shared composed UI; [23-action API](api.md), [CLI](cli.md), structured [mesh generation](mesh.md) | Expand independently verified capabilities and external geometry adapters |
 | Cross-platform/PWA | Windows and Android native host adapters, Linux local browser/PWA and portable recipe | Broader device/distribution acceptance; no multi-user hosted service claimed |
@@ -40,6 +40,12 @@ distribution acceptance, dependency notices and existing production signing
 identities. Check published assets and their hashes. Retain prior stable
 downloads until replacements are verified; do not overwrite signed Android
 packages with test-signed or unsigned builds.
+
+## Published 1.1.0 acceptance
+
+All fourteen final CI checks and Windows, Linux and PyPI publication workflows passed. Both actual Android release-signed APKs were verified against the published SHA-256 digests; native instrumentation passed on API 35 x86_64 with 16 KB pages and API 30 x86 with 4 KB pages. The 180 direct/nested 64-bit ELF alignment checks passed. The one-time Android signing certificate change is documented in the [Android guide](../android/README.md). Physical ARM testing and professional design certification are not claimed.
+
+The [repository hygiene audit](repository-hygiene.md) records zero duplicate tracked blobs and removal of redundant historical imagery from the main branch while preserving exact tagged copies.
 
 The stable 1.1.0 desktop polish adds pill-shaped controls, translucent chrome and motion-scoped feedback; its browser test checks numerical state preservation, reduced-motion behavior, mobile isolation and opaque engineering diagrams.
 
