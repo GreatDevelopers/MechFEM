@@ -8,7 +8,7 @@ Sketch a structure, solve it, visualize the results, and check the engineering b
 
 [![Version](https://img.shields.io/badge/source-1.1.0-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
 
-**[Windows downloads](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2)** · **[Android downloads](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2)** · [Python package](https://pypi.org/project/mechfem/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
+**[Windows downloads](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.0.2)** · **[Android 1.0.2](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2)** · **[Linux 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0)** · [Python 1.1.0](https://pypi.org/project/mechfem/1.1.0/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF (1.0.2)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
 
 ## See MechFEM in action
 
@@ -54,7 +54,7 @@ The local host includes a [local web app](docs/local-web.md) with an installable
 
 ## Linux portable
 
-An x86_64 Linux portable host bundles the numerical engine and serves the same bilingual local browser/PWA interface. See [portable setup and limits](docs/linux-portable.md) and [development traceability](docs/development-checklist.md).
+The [official 1.1.0 Linux x86_64 release](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0) includes a [portable archive](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.0/MechFEM-Linux-1.1.0-x86_64.tar.gz) and [SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.0/SHA256SUMS.txt). It bundles the numerical engine and serves the same bilingual local browser/PWA interface. See [portable setup and limits](docs/linux-portable.md) and [development traceability](docs/development-checklist.md).
 
 ## Linux source-based host
 
@@ -79,14 +79,16 @@ The 1.0.2 Windows installer is unsigned. A SHA-256 checksum verifies integrity, 
 | [Universal 64-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.0.2/MechFEM-Android-1.0.2-universal64.apk) | ARM64 / x86-64 |
 | [Legacy 32-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.0.2/MechFEM-Android-1.0.2-legacy32.apk) | ARMv7 / x86 |
 
+The 1.1.0 Android source is available, but a production-signed upgrade is not yet released. The current supported signed downloads remain 1.0.2 until an upgrade can be signed with the established release certificate.
+
 Android 7.0+; a maintained System WebView is recommended. The apps are release-signed, work without Internet permission and are distributed via GitHub, not Google Play. Choose the compatible package and verify its SHA-256 before installation. [Android build & user guide](android/README.md) · [Privacy](android/PRIVACY.md).
 
 ## Python installation
 
 ```sh
-python -m pip install mechfem==1.0.2
+python -m pip install mechfem==1.1.0
 # Optional plots
-python -m pip install "mechfem[visualization]==1.0.2"
+python -m pip install "mechfem[visualization]==1.1.0"
 ```
 
 Python 3.9+; NumPy is required, Matplotlib is optional. [Python guide](docs/python.md) · [Examples](examples/) · [Theory](docs/theory.md).
@@ -127,8 +129,8 @@ Selected commercial-solver references were actually run in Abaqus/Standard 2023:
 
 ## Documentation and support
 
-- [Android guide](android/README.md) · [Android release notes](releases/android-v1.0.2.md) · [Windows guide](docs/windows.md) · [Persian user guide (PDF)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [Persian text](GUIDE-FA.md) · [Python API](docs/python.md)
+- [Android guide](android/README.md) · [Android release notes](releases/android-v1.0.2.md) · [Windows guide](docs/windows.md) · [Persian user guide (1.0.2 PDF)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [Persian text](GUIDE-FA.md) · [Python API](docs/python.md)
 - [Theoretical foundation](docs/theory.md) · [Numerical verification](VALIDATION.md) · [Release notes](releases/windows-v1.0.2.md) · [Changelog](CHANGELOG.md)
-- [Report reproducible issues](https://github.com/revengeramh/MechFEM/issues) · [Contributing](CONTRIBUTING.md) · [Development roadmap](ROADMAP.md) · [MIT License](LICENSE)
+- [GitHub Discussions](https://github.com/revengeramh/MechFEM/discussions) · [Report reproducible issues](https://github.com/revengeramh/MechFEM/issues) · [Contributing](CONTRIBUTING.md) · [Development roadmap](ROADMAP.md) · [MIT License](LICENSE)
 
 **Software Designer & Director:** [AmirMasouD Hadi](https://github.com/revengeramh) · امیرمسعود هادی
