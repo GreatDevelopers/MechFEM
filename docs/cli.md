@@ -1,11 +1,12 @@
 # Headless planar project API and CLI (1.1.0)
 
-The initial CLI reads the same simple planar `.mfem` inputs as the Windows and Android sketch tools. It calls the existing Python finite element solvers and can be used without a GUI. This is a 1.1.0, **not available in the published 1.0.2 package**.
+The initial CLI reads the same simple planar `.mfem` inputs as the Windows and Android sketch tools. It calls the existing Python finite element solvers and can be used without a GUI. The CLI is available in the published MechFEM 1.1.0 package; it was not included in 1.0.2.
 
-## Install from a development checkout
+## Install the released package
 
 ```sh
-python -m pip install -e .
+python -m pip install mechfem==1.1.0
+# Alternatively, install from a development checkout: python -m pip install -e .
 python -m mechfem validate examples/projects/cantilever-tip-load.mfem
 python -m mechfem solve examples/projects/cantilever-tip-load.mfem
 # Once installed, the `mechfem` console entry point is equivalent:
