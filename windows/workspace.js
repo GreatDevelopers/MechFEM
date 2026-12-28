@@ -337,8 +337,9 @@
     const enabled=root.dataset.motion==="on"&&!document.querySelector('link[href="android-mobile.css"]')&&
       matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches&&
       typeof document.startViewTransition==="function";
-    if(!enabled){root.classList.remove("mfem-dock-transition");change();return;}
+    if(!enabled){root.classList.remove("mfem-dock-transition","mfem-result-transition");change();return;}
     root.classList.add("mfem-dock-transition");
+    root.classList.toggle("mfem-result-transition",refit);
     let applied=false;
     const update=()=>{
       if(epoch!==dockEpoch||applied)return;
@@ -350,9 +351,9 @@
       dockTransition=animation;
       animation.updateCallbackDone.catch(()=>update());
       animation.finished.catch(()=>{}).finally(()=>{
-        if(epoch===dockEpoch){root.classList.remove("mfem-dock-transition");dockTransition=null;}
+        if(epoch===dockEpoch){root.classList.remove("mfem-dock-transition","mfem-result-transition");dockTransition=null;}
       });
-    }catch(_){update();root.classList.remove("mfem-dock-transition");}
+    }catch(_){update();root.classList.remove("mfem-dock-transition","mfem-result-transition");}
   }
   window.mechfemSmoothDock=change=>smoothDock(change,false);
   expand.onclick=()=>smoothDock(()=>{setResultSize(resultsCard.dataset.size==="expanded"?"normal":"expanded");focusResults();});

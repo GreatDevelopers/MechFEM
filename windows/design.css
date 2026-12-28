@@ -1166,8 +1166,8 @@
 
   /* Dock-only view transition snapshots, not a physical-deformation animation.
      No animation of the underlying live engineering canvas coordinates. */
-  html.mfem-dock-transition #cadResults:not([hidden]) {view-transition-name:mfem-result-dock}
-  html.mfem-dock-transition .cadMain>.card:first-child {view-transition-name:mfem-sketch-dock}
+  html.mfem-dock-transition.mfem-result-transition #cadResults:not([hidden]) {view-transition-name:mfem-result-dock}
+  html.mfem-dock-transition.mfem-result-transition .cadMain>.card:first-child {view-transition-name:mfem-sketch-dock}
   html.mfem-dock-transition::view-transition {pointer-events:none}
   html.mfem-dock-transition::view-transition-old(root),
   html.mfem-dock-transition::view-transition-new(root) {animation:none!important}
