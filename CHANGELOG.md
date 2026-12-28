@@ -4,6 +4,8 @@ All notable changes to MechFEM are documented in this file.
 
 ## 1.1.0 — modular cross-platform analysis and reproducibility
 
+- Polish the desktop interface with rounded controls, subtle glass-like chrome, responsive motion feedback and reduced-motion support; engineering diagrams remain opaque.
+
 - Consolidate canonical Python and desktop UI source for Windows, Linux and Android; retain platform adapters and existing project format.
 - Add a versioned 23-action headless API and CLI, four independent structured mesh builders, local loopback/PWA and optional read-only MCP stdio.
 - Add nine downloadable teaching models, live bilingual verification and independently executed CalculiX/FreeCAD checks with raw evidence.

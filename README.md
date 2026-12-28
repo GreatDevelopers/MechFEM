@@ -14,7 +14,9 @@ Sketch a structure, solve it, visualize the results, and check the engineering b
 
 **[Watch the 58-second Full HD software introduction (1.0.1 demonstration, MP4)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.1/MechFEM-1.0.1-Overview.mp4)** — real model creation, analytical verification, result views, Mohr circle, modal playback and help.
 
-![MechFEM solved beam in drawing and result views](https://raw.githubusercontent.com/revengeramh/MechFEM/main/docs/images/v1.0.2-results.png)
+![MechFEM 1.1.0 desktop: rounded glass chrome and solved beam](docs/images/v1.1.0-desktop.png)
+
+Actual 1.1.0 desktop interface capture. The engineering result plot remains opaque and stationary; the surrounding controls use subtle glass and motion effects.
 
 The persistent results toolbar turns a drawing into an engineering workspace: reactions, axial force, shear, bending moment, displacement, normal or axial stress, and equilibrium. **Large details** expands the result across the workspace, while **Split view** restores the drawing and results side by side. The selected-member Mohr circle works directly with the solved member station. New in 1.0.2: a continuous sampled longitudinal stress contour with a common MPa scale, and accessible result scrolling across desktop and mobile layouts.
 
@@ -26,6 +28,8 @@ The persistent results toolbar turns a drawing into an engineering workspace: re
 </table>
 
 These are actual 1.0.2 engineering interface captures, not design mockups. The animated emblem is illustrative and does not represent a calculated load history.
+
+The 1.1.0 desktop workspace uses rounded capsule controls, subtle translucent toolbars and responsive motion feedback without changing solved values or the clarity of engineering diagrams.
 
 ## Verification center and programmable interfaces
 

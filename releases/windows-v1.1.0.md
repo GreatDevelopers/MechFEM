@@ -11,3 +11,8 @@ the complete folder. Check Authenticode independently: an unsigned binary
 does not authenticate its publisher. The application does not execute
 downloaded updates automatically. This software is educational/research-oriented
 and not certified structural design software.
+
+The desktop interface adds rounded capsule controls, translucent glass-like
+toolbars, softer corners and restrained motion feedback. Engineering diagrams
+remain opaque and geometrically unchanged; the extra motion respects the
+system reduced-motion setting and the application's Effects switch.

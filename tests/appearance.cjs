@@ -205,3 +205,46 @@ test("Optional CAD micro-interactions respect motion settings and keep numerical
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
 });
+
+test("Desktop glass chrome: rounded controls, smooth feedback, opaque canvas and mobile isolation", async()=>{
+  const browser=await launchBrowser();
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:900},colorScheme:"dark",reducedMotion:"no-preference"});
+    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    await page.goto(pathToFileURL(path.resolve(__dirname,"../dist/Windows/ui/english.html")).href);
+    if(await page.locator("#begin").isVisible())await page.click("#begin");
+    await page.selectOption("#preset","0");
+    await page.click('[data-view="stress"]');
+    const before=await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks]));
+    const chrome=()=>page.evaluate(()=>({
+      button:getComputedStyle(document.querySelector("#cadResultToolbar button")).borderRadius,
+      stage:getComputedStyle(document.getElementById("stage")).backdropFilter,
+      toolbar:getComputedStyle(document.getElementById("cadResultToolbar")).backdropFilter,
+      radius:getComputedStyle(document.getElementById("cadResults")).borderRadius,
+      headerAnimation:getComputedStyle(document.getElementById("cadResultTitle")).animationName,
+      overflows:document.documentElement.scrollWidth>innerWidth
+    }));
+    let state=await chrome();
+    assert.equal(state.button,"999px");
+    assert.equal(state.radius,"14px");
+    assert.equal(state.stage,"none");
+    assert.match(state.toolbar,/blur\(14px\)/);
+    assert.match(state.headerAnimation,/mfemGlassHeader/);
+    assert.equal(state.overflows,false);
+    await page.click("#effects");
+    assert.equal((await chrome()).headerAnimation,"none");
+    await page.click("#effects");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal((await chrome()).headerAnimation,"none");
+    await page.click("#theme");
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    await page.click("#language");
+    await page.waitForURL("**/studio.html");
+    assert.equal((await chrome()).button,"999px");
+    assert.equal(await page.evaluate(()=>JSON.stringify([m,ans.u,ans.R,ans.peaks])),before);
+    const mobile=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+    await mobile.goto(pathToFileURL(path.resolve(__dirname,"../dist/Android/assets/ui/english.html")).href);
+    assert.notEqual(await mobile.locator("#cadResultToolbar button").first().evaluate(e=>getComputedStyle(e).borderRadius),"999px");
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();}
+});

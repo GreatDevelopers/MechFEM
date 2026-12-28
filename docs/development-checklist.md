@@ -40,3 +40,5 @@ distribution acceptance, dependency notices and existing production signing
 identities. Check published assets and their hashes. Retain prior stable
 downloads until replacements are verified; do not overwrite signed Android
 packages with test-signed or unsigned builds.
+
+The stable 1.1.0 desktop polish adds pill-shaped controls, translucent chrome and motion-scoped feedback; its browser test checks numerical state preservation, reduced-motion behavior, mobile isolation and opaque engineering diagrams.
