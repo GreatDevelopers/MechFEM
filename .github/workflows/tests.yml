@@ -68,6 +68,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check tracked source and release credential hygiene
+        run: python scripts/check_repository_hygiene.py
       - name: Compare independent planar solvers and archived Abaqus results
         run: |
           python -m pip install .

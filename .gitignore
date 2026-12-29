@@ -226,3 +226,15 @@ __marimo__/
 
 # Reproducible, reviewed external benchmark evidence
 !benchmarks/external/evidence/*.log
+
+# Production signing credentials and generated distributions (never commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.dpapi
+*.idsig
+*.apk
+*.aab
+signing.properties
+.keys/
