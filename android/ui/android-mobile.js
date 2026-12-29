@@ -49,10 +49,11 @@
   guide.setAttribute("aria-labelledby","mobileGuideTitle");
   const viewport=()=>{
     const height=Math.floor(window.visualViewport?.height||innerHeight);
+    document.documentElement.style.setProperty("--mobile-visible-height",height+"px");
     guide.style.setProperty("--guide-vh",height+"px");guide.dataset.keyboardCompact=String(height<270);
   };
-  window.visualViewport?.addEventListener("resize",viewport);
-  addEventListener("resize",viewport);
+  window.visualViewport?.addEventListener("resize",viewport);viewport();
+  addEventListener("resize",viewport);viewport();
   function guidePage(page,focus=true){
     let was=guide.dataset.page;guide.dataset.page=page;
     if(page==="article"){search.blur();article.scrollTop=0; if(focus)article.focus({preventScroll:true});}
@@ -78,6 +79,12 @@
     if(!el||!motionEnabled())return;
     el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
   }
+  // The chosen local fonts can finish loading after the first SVG draw.
+  // Recheck visual text bounds using their real glyph metrics.
+  document.fonts?.addEventListener("loadingdone",()=>{
+    declutterMobileMemberLabels($id("board"));
+    declutterMobileMemberLabels($id("cadResultDiagram"));
+  });
   // Native document picker handles Blob downloads, including project callbacks.
   downloadFile=window.mechfemMobileSave;
   // Windows-only update mechanisms are never invoked on Android.
@@ -94,6 +101,20 @@
     if(note)note.textContent=label("تشخیص آفلاین متن انگلیسی و هندسه روی گوشی انجام می‌شود؛ پیش از حل تمام ابعاد و بارها را بررسی کنید. تشخیص آنلاین در این نسخه فعال نیست.","English text and geometry are scanned on-device. Verify every dimension and load before solving. Online vision is not enabled in this build.");
   };
   // A thumb-friendly local navigation strip, without changing solver callbacks.
+  // Keep the result controls in two independently pannable rows. The
+  // active item stays in sight without moving the vertical page.
+  const resultToolbar=$id("cadResultToolbar"),resultActions=document.createElement("div");
+  resultActions.id="mobileResultActions";resultActions.setAttribute("role","group");
+  resultActions.setAttribute("aria-label",label("ابزار نتایج","Result tools"));
+  for(const id of ["msOpen","cadExpandResults","cadCollapseResults","cadModelGuide"])resultActions.append($id(id));
+  resultToolbar.append(resultActions);
+  $id("views").addEventListener("click",e=>{
+    const button=e.target.closest("[data-view]");
+    if(button)requestAnimationFrame(()=>{
+      const a=button.getBoundingClientRect(),r=$id("views").getBoundingClientRect();
+      if(a.left<r.left||a.right>r.right)$id("views").scrollBy({left:a.left<r.left?a.left-r.left:a.right-r.right,behavior:"auto"});
+    });
+  });
   const navigation=document.createElement("nav");
   navigation.id="androidNav";navigation.setAttribute("aria-label",label("ناوبری اصلی","Main navigation"));
   let recentNav="mobileSketch";
@@ -106,7 +127,7 @@
       b.setAttribute("aria-current","true");animateMobile(b,"mobileNavPress");action();
     };navigation.append(b);return b;
   }
-  const scroll=(el)=>{if(!el)return;el.scrollIntoView({behavior:motionEnabled()?"smooth":"instant",block:"start"});animateMobile(el,"mobileSectionEnter")};
+  const scroll=(el)=>{if(!el)return;el.scrollIntoView({behavior:motionEnabled()?"smooth":"auto",block:"start"});animateMobile(el,"mobileSectionEnter")};
   function openResults(){
     const card=$id("cadResults");
     if(card.hidden)$id("cadCollapseResults").click();
@@ -138,6 +159,6 @@
   window.mechfemAndroidBack=()=>{
     if(guide.open){if(guide.dataset.page==="article")guidePage("topics");else guide.close();return;}
     const open=Array.from(document.querySelectorAll("dialog[open]")).pop();if(open){open.close();return;}
-    window.scrollTo({top:0,behavior:motionEnabled()?"smooth":"instant"});
+    window.scrollTo({top:0,behavior:motionEnabled()?"smooth":"auto"});
   };
 })();

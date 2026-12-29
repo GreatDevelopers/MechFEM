@@ -22,7 +22,7 @@ body.android-app{--text:"Nazanin UI","Times New Roman","Noto Naskh Arabic","Noto
  body.android-app #workspace .layout[data-results=expanded] .cadMain>.card:first-child{display:none}
  body.android-app #modelPanel{max-width:100%;height:auto;max-height:none;overflow:visible}
  body.android-app .cadMain>.card:first-child{min-height:0;flex:auto;height:auto}
- body.android-app #stage{height:clamp(240px,37dvh,450px);min-height:230px;max-height:60dvh;resize:none;touch-action:none}
+ body.android-app #stage{height:clamp(240px,37vh,450px);height:clamp(240px,37dvh,450px);min-height:230px;max-height:60vh;max-height:60dvh;resize:none;touch-action:none}
  body.android-app #cadResultToolbar{display:flex;flex-wrap:wrap;scroll-margin-top:8px}
  body.android-app #cadResultToolbar #views{flex:1 1 100%;min-width:0;flex-wrap:wrap;gap:5px}
  body.android-app #cadResultToolbar button{flex:0 1 auto}
@@ -98,7 +98,8 @@ body.android-app{--text:"Nazanin UI","Times New Roman","Noto Naskh Arabic","Noto
   .helpSearchRow input{width:100%;font-size:18px!important;border-radius:10px!important}
   #helpCount{grid-column:1/-1;font-size:14px;color:var(--caption,#52656b)}
   body.android-app #guideContent>.helpLayout{display:flex!important;flex:1 1 0;min-height:0;min-width:0;overflow:hidden!important;gap:0}
-  body.android-app #guideContent :is(#helpTopics,#helpArticle){flex:1 1 0;width:100%;min-height:0!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:6px}
+  body.android-app #guideContent #helpTopics,
+  body.android-app #guideContent #helpArticle{flex:1 1 0;width:100%;min-height:0!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:6px}
   body.android-app #helpTopics{display:flex;align-items:stretch;justify-content:flex-start;gap:8px}
   body.android-app #helpTopics>button{flex:0 0 auto;min-height:54px!important;padding:12px!important;line-height:1.5;font-size:18px!important;
     border-radius:10px;text-align:start;white-space:normal;overflow-wrap:anywhere;background:var(--raised,#eef4f4)}
@@ -107,7 +108,11 @@ body.android-app{--text:"Nazanin UI","Times New Roman","Noto Naskh Arabic","Noto
   #guide[data-page=topics] #helpArticle,#guide[data-page=article] #helpTopics,#guide[data-page=article] .helpSearchRow{display:none!important}
   body.android-app #helpArticle{font-size:18px;line-height:1.75;border:0;padding:8px 13px 24px}
   #helpArticle h3{line-height:1.4;font-size:23px;margin:8px 0 16px;color:var(--accent,#17615f)}
-  #helpArticle :is(p,li,td,th,pre){overflow-wrap:anywhere}
+  #helpArticle p,
+  #helpArticle li,
+  #helpArticle td,
+  #helpArticle th,
+  #helpArticle pre{overflow-wrap:anywhere}
   #guide[open] ~ #androidNav{visibility:hidden}
   @media(max-height:420px){#mobileGuideHeader{padding:4px 8px}body.android-app #guideContent{padding:6px}#helpCount{font-size:12px}}
 }
@@ -180,4 +185,110 @@ body.android-app{--text:"Nazanin UI","Times New Roman","Noto Naskh Arabic","Noto
  body.android-app #cadResults:not([hidden]),body.android-app #workspace .layout[data-results=normal]>.cadMain>.card:first-child{scroll-margin-top:8px}
  body.android-app #cadResultBody .msCharts svg{max-height:clamp(115px,48dvh,230px)}
  body.android-app #cadResultDiagram{height:clamp(140px,55dvh,240px)}
+}
+
+/* One vertical scroll surface per screen. Wide tables keep native horizontal
+   panning but must pass vertical gestures to the enclosing page/dialog. */
+@media screen {
+  html:has(body.android-app){scroll-padding-top:8px;overscroll-behavior-y:auto}
+  body.android-app .scrollTable ,
+  body.android-app #output ,
+  body.android-app #modeTable ,
+  body.android-app #spaceOut .scrollTable ,
+  body.android-app .cadTreeList ,
+  body.android-app #cadResultBody .msResult .scrollTable {
+    max-width:100%;min-width:0;max-height:none!important;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto!important;
+    touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+  }
+  body.android-app #cadResultBody {overflow:visible!important;overscroll-behavior-y:auto!important}
+  body.android-app dialog:not(#guide) {
+    max-height:calc(var(--mobile-visible-height,100dvh) - 24px)!important;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-x pan-y;
+    scroll-padding-block:12px;
+  }
+  /* Both axes on the parent are required for native sideways table swipes. */
+  body.android-app dialog:has(.scrollTable){touch-action:pan-x pan-y}
+  body.android-app dialog .scrollTable {overscroll-behavior:contain auto!important}
+  body.android-app dialog .scrollTable table{width:max-content;min-width:100%;max-width:none;table-layout:auto}
+  body.android-app dialog .scrollTable th,
+  body.android-app dialog .scrollTable td{white-space:nowrap;padding:6px 9px}
+  body.android-app dialog .scrollTable input[type=number]{width:8ch!important;min-width:6ch;max-width:100%;padding-inline:7px;touch-action:pan-x pan-y}
+  body.android-app dialog .x{position:sticky;top:0;z-index:6}
+  body.android-app #cadResultDiagram,
+  body.android-app #plot,
+  body.android-app #cadResultBody .msCharts svg{touch-action:pan-y;direction:ltr}
+  body.android-app #cadResultDiagram text,
+  body.android-app #board text,
+  body.android-app #plot text{direction:ltr;unicode-bidi:isolate}
+  body.android-app #stage,
+  body.android-app #spacePlot{touch-action:none}
+  body.android-app #cadResultDiagram{height:auto;min-height:180px;aspect-ratio:var(--mobile-result-aspect, 1.35);max-height:min(45vh,360px);max-height: min(45dvh,360px)}
+  body.android-app #cadResultToolbar{gap:4px;padding:5px 7px;align-items:center}
+  body.android-app #cadResultToolbar>strong{flex:0 0 auto;font-size:13px!important;display:none}
+  body.android-app #cadResultToolbar #views,body.android-app #mobileResultActions {
+    display:flex;flex:1 1 100%;min-width:0;max-width:100%;flex-wrap:nowrap!important;
+    justify-content:flex-start;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;
+    overscroll-behavior:contain auto;touch-action:pan-x pan-y;scrollbar-width:thin;padding:2px;
+  }
+  body.android-app #cadResultToolbar #views button,
+  body.android-app #cadResultToolbar #mobileResultActions button{
+    flex:0 0 auto;white-space:nowrap!important;min-height:40px;padding:5px 10px;font-size:15px!important;
+  }
+  body.android-app #cadResultToolbar #cadModelGuide{margin-inline-start:0}
+  body.android-app #cadResults:not([hidden]){scroll-margin-top:calc(var(--result-toolbar-height,100px) + 8px)}
+  /* Shared visual language, with a mobile-friendly amount of glass and radius. */
+  body.android-app{--mobile-pill:999px;--mobile-radius:17px;--mobile-edge:var(--line);--mobile-glass:var(--surface,#fff)}
+  body.android-app #workspaceRibbon,
+  body.android-app #cadResultToolbar,
+  body.android-app .card,
+  body.android-app #modelPanel,
+  body.android-app dialog:not(#guide),
+  body.android-app #cadResultDiagram{border-radius:var(--mobile-radius)!important;border-color:var(--mobile-edge)}
+  body.android-app #workspaceRibbon,
+  body.android-app #cadResultToolbar,
+  body.android-app #workspace .bar,
+  body.android-app #androidNav{box-shadow:inset 0 1px #ffffff18,0 4px 16px #13273813}
+  body.android-app #workspaceRibbon,
+  body.android-app #cadResultToolbar{background:var(--mobile-glass)}
+  body.android-app button:not(.palettePreview):not(.cadTreeRow){border-radius:var(--mobile-pill)!important}
+  body.android-app input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  body.android-app select,
+  body.android-app textarea{border-radius:12px!important}
+  body.android-app #cadTabs button[aria-selected=true],
+  body.android-app #views button.active{background:color-mix(in srgb,var(--accent,#13665c) 12%,var(--surface,#fff));border-color:var(--accent,#13665c);box-shadow:inset 0 1px #ffffff38}
+  body.android-app #cadResultTitle{border-radius:16px 16px 0 0}
+  body.android-app #androidNav button{border-radius:18px!important}
+  body.android-app #mobileSolve{border-radius:23px!important}
+  body.android-app #cadResultBody #metrics>div{border-radius:14px}
+  @supports(backdrop-filter:blur(1px)){
+    body.android-app #cadResultToolbar{backdrop-filter:blur(10px) saturate(115%)}
+    body.android-app dialog::backdrop{backdrop-filter:blur(5px) saturate(92%)}
+  }
+}
+@media screen and (max-height:539px){
+ body.android-app #cadResultToolbar{position:static}
+ body.android-app #cadResults:not([hidden]){scroll-margin-top:8px}
+ body.android-app #cadResultDiagram{min-height:130px;max-height:56dvh}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on] body.android-app button,
+  html[data-motion=on] body.android-app input,
+  html[data-motion=on] body.android-app select,
+  html[data-motion=on] body.android-app textarea{transition:background-color .22s,border-color .22s,color .20s,box-shadow .25s,transform .22s cubic-bezier(.2,.8,.25,1)}
+  html[data-motion=on] body.android-app button:enabled:active{transform:scale(.97);transition-duration:.10s}
+  html[data-motion=on] body.android-app dialog[open]:not(#guide){animation:mobileVelvetDialog .34s cubic-bezier(.2,.8,.25,1)}
+  html[data-motion=on] body.android-app dialog[open]::backdrop{animation-duration:.25s}
+  html[data-motion=on] body.android-app #views button.active{animation:mfemTabAccent .28s ease-out}
+}
+@keyframes mobileVelvetDialog{from{opacity:.68;transform:translateY(8px) scale(.989)}to{opacity:1;transform:none}}
+
+/* Old Android WebViews must not depend on :has(), dynamic vh or color-mix. */
+@media screen{
+  body.android-app dialog:not(#guide){touch-action:pan-x pan-y}
+  body.android-app #views button.active{background-color:var(--raised,#eef4f4)}
+}
+@supports (color:color-mix(in srgb,white,black)){
+  body.android-app{--mobile-edge:color-mix(in srgb,var(--line) 75%,transparent);--mobile-glass:color-mix(in srgb,var(--surface,#fff) 88%,var(--raised,#f0f3f5))}
+  body.android-app #views button.active{background-color:color-mix(in srgb,var(--accent,#13665c) 12%,var(--surface,#fff))}
 }

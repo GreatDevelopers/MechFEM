@@ -43,7 +43,7 @@ def test_composed_assets_have_shared_files(composed):
     base, phone = {p.name for p in desktop.iterdir()}, {p.name for p in (mobile/"ui").iterdir()}
     assert phone == base | {"android-mobile.css","android-mobile.js","android-bridge.js"}
     differences = {name for name in base if (desktop/name).read_bytes() != (mobile/"ui"/name).read_bytes()}
-    assert differences == {"studio.html","english.html","appearance.js","desktop.js","help.js","help-data.js"}
+    assert differences == {"studio.html","english.html","appearance.js","desktop.js","help.js","help-data.js","photo.js"}
     assert (mobile/"LICENSE").read_bytes() == (ROOT/"LICENSE").read_bytes()
     assert not (ROOT/"android/app/src/main/assets/ui").exists()
 
@@ -66,6 +66,7 @@ def test_generated_html_and_help_references(composed):
             assert (ui/source).is_file(),source
         for asset in ("android-mobile.css","android-bridge.js","android-mobile.js"):
             assert text.count(asset)==1
+        assert text.index('src="android-bridge.js"') < text.index('src="appearance.js"')
     help_data=json.loads((ui/"help-data.js").read_text(encoding="utf-8").split('=',1)[1].rstrip()[:-1])
     assert set(help_data)=={"en","fa"}
     assert all(len(help_data[lang])>=30 for lang in help_data)

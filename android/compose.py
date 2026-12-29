@@ -61,7 +61,7 @@ def compose(output=DEFAULT_OUTPUT):
         ui = Path(temporary) / "ui"
         subprocess.run([sys.executable, str(ROOT / "windows" / "compose.py"), "--output", str(ui)], check=True)
         for name in ("studio.html", "english.html"):
-            edit(ui / name, '<script src="appearance.js"></script></head>', '<script src="appearance.js"></script><script src="android-bridge.js"></script><link rel="stylesheet" href="android-mobile.css"></head>')
+            edit(ui / name, '<script src="appearance.js"></script></head>', '<script src="android-bridge.js"></script><script src="appearance.js"></script><link rel="stylesheet" href="android-mobile.css"></head>')
             edit(ui / name, '</body>', '<script src="android-mobile.js"></script></body>')
         edit(ui / "appearance.js", '"پیروی از تنظیمات ویندوز","Follow Windows preferences"', '"پیروی از تنظیمات اندروید","Follow system preferences"')
         edit(ui / "desktop.js", '"بسته OCR زبان انگلیسی ویندوز در دسترس نیست.","Windows English OCR is unavailable."', '"تشخیص متن انگلیسی روی گوشی در دسترس نیست.","On-device English OCR is unavailable."')
@@ -72,6 +72,7 @@ def compose(output=DEFAULT_OUTPUT):
       $("helpTopics").querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest",inline:"nearest"});
       $("helpSearch").focus({preventScroll:true});
     }''')
+        edit(ui / "photo.js", '.replaceAll("Size"," ")', '.split("Size").join(" ")')
         mobile_help(ui / "help-data.js")
         for name in ("android-bridge.js", "android-mobile.css", "android-mobile.js"):
             shutil.copyfile(MOBILE / name, ui / name)
