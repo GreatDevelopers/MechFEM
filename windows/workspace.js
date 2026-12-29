@@ -257,7 +257,9 @@
     const scale=Math.min((width-145)/Math.max(xmax-xmin,.01),(height-145)/Math.max(ymax-ymin,.01),300);
     const px=width/2-(xmin+xmax)*scale/2,py=(height+36)/2+(ymin+ymax)*scale/2;
     resultDiagram.setAttribute("viewBox","0 0 "+width+" "+height);
+    resultDiagram.style.setProperty("--mobile-result-aspect",String(width/height));
     resultDiagram.innerHTML=sketchMarkup(m,ans,view,width,height,scale,px,py,sel,null,true,null,"result-stress");
+    declutterMobileMemberLabels(resultDiagram);
   }
   new ResizeObserver(()=>renderResultDiagram()).observe(body);
   const guideCard=$("lesson").closest("details"),modelGuide=document.createElement("dialog");
@@ -295,7 +297,7 @@
         el.getAnimations().filter(a=>a.id==="feedback").forEach(a=>a.cancel());
         const frames=desktop?[{opacity:.78,transform:i===0?"none":"translateY(3px)"},{opacity:1,transform:"none"}]:
           i===0?[{opacity:.1,transform:"translateY(10px)"},{opacity:1,transform:"none"}]:[{opacity:.15,transform:"translateY(7px)"},{opacity:1,transform:"none"}];
-        const a=el.animate(frames,{duration:desktop?(i===0?368:390):(i===0?430:360),delay:i===0?0:(i-1)*(desktop?40:48),easing:"cubic-bezier(.18,.8,.24,1)"});
+        const a=el.animate(frames,{duration:desktop?(i===0?295:312):(i===0?430:360),delay:i===0?0:(i-1)*(desktop?32:48),easing:"cubic-bezier(.18,.8,.24,1)"});
         a.id="feedback";
       });
     });

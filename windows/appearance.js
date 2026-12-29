@@ -93,7 +93,7 @@
         { opacity: softDesktop() ? .74 : .45, transform: softDesktop() ? "translateY(4px)" : "translateY(7px)" },
         { opacity: 1, transform: "none" },
       ],
-      { id: "feedback", duration: softDesktop() ? 480 : 320, delay: softDesktop() ? delay * 1.5 : delay, easing: "cubic-bezier(.16,.82,.25,1)", fill: "backwards" },
+      { id: "feedback", duration: softDesktop() ? 384 : 320, delay: softDesktop() ? delay * 1.2 : delay, easing: "cubic-bezier(.16,.82,.25,1)", fill: "backwards" },
     );
   }
   // Trace the actual members once. Geometry and numerical labels stay fixed.

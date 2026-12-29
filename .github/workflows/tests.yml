@@ -92,7 +92,7 @@ jobs:
       - run: python windows/compose.py
       - run: python android/compose.py
       - run: npm install --no-save --package-lock=false playwright-core@1.66.1
-      - run: node --test --test-concurrency=1 tests/appearance.cjs tests/draft.cjs tests/learning.cjs tests/stress-contour.cjs tests/result-viewport.cjs tests/linux-browser.cjs tests/pwa-browser.cjs tests/verification-browser.cjs tests/studio-sketch.cjs
+      - run: node --test --test-concurrency=1 tests/appearance.cjs tests/draft.cjs tests/learning.cjs tests/stress-contour.cjs tests/result-viewport.cjs tests/android-touch.cjs tests/linux-browser.cjs tests/pwa-browser.cjs tests/verification-browser.cjs tests/studio-sketch.cjs
         env:
           MECHFEM_SCREENSHOTS: dist/ui-review
           PYTHON: python

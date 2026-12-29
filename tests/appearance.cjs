@@ -235,7 +235,10 @@ test("Desktop glass chrome: rounded controls, smooth feedback, opaque canvas and
     assert.match(state.toolbar,/blur\(14px\)/);
     assert.match(state.headerAnimation,/mfemGlassHeader/);
     assert.equal(state.overflows,false);
-    assert.equal(await page.locator("#cadResultToolbar button").first().evaluate(e=>getComputedStyle(e).transitionDuration.split(",")[0]),"0.285s");
+    assert.equal(await page.locator("#cadResultToolbar button").first().evaluate(e=>getComputedStyle(e).transitionDuration.split(",")[0]),"0.228s");
+    await page.click("#appearanceSettings");
+    assert.equal(await page.locator("#appearanceDialog").evaluate(e=>getComputedStyle(e).animationDuration),"0.336s");
+    await page.locator("#appearanceClose").click();
     await page.click("#cadExpandResults");
     await page.waitForFunction(()=>document.getElementById("cadResults").dataset.size==="expanded");
     await page.waitForFunction(()=>!document.documentElement.classList.contains("mfem-dock-transition"));

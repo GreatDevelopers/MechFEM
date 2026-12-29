@@ -6,9 +6,9 @@
 
 Sketch a structure, solve it, visualize the results, and check the engineering behind the numbers. MechFEM is a transparent educational and research platform for structural analysis and FEM, designed by **AmirMasouD Hadi**.
 
-[![Version](https://img.shields.io/badge/release-1.1.0-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
+[![Version](https://img.shields.io/badge/release-1.1.1-1b7b76)](https://github.com/revengeramh/MechFEM/releases) [![Tests](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/revengeramh/MechFEM/actions/workflows/tests.yml) [![PyPI](https://img.shields.io/pypi/v/mechfem)](https://pypi.org/project/mechfem/) [![License](https://img.shields.io/badge/license-MIT-17665e)](LICENSE)
 
-**[Windows 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.0)** · **[Android 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.1.0)** · **[Linux 1.1.0](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0)** · [Python 1.1.0](https://pypi.org/project/mechfem/1.1.0/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF (1.0.2)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
+**[Windows 1.1.1](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.1)** · **[Android 1.1.1](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.1.1)** · **[Linux 1.1.1](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.1)** · [Python 1.1.1](https://pypi.org/project/mechfem/1.1.1/) · [User guide (English)](docs/windows.md) · [راهنمای فارسی PDF (1.0.2)](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.0.2/MechFEM-User-Manual-FA-1.0.2.pdf) · [راهنمای متنی](GUIDE-FA.md) · [Validation](VALIDATION.md)
 
 ## See MechFEM in action
 
@@ -30,6 +30,10 @@ The persistent results toolbar turns a drawing into an engineering workspace: re
 The four historical captures are archived at the published 1.0.2 tag; they illustrate the established engineering workflow, not the new 1.1.0 appearance. The animated emblem is illustrative and does not represent a calculated load history.
 
 The 1.1.0 desktop workspace uses rounded capsule controls, subtle translucent toolbars and responsive motion feedback without changing solved values or the clarity of engineering diagrams.
+
+## What's new in 1.1.1
+
+The maintenance release improves Android touch scrolling from numeric fields and wide tables, compact rounded result controls, readable mobile stress labels, and older System WebView compatibility. Desktop menu motion is shorter (1.2× the initial timing); the numerical core and project format are unchanged. See [Android release notes](releases/android-v1.1.1.md) and [Windows release notes](releases/windows-v1.1.1.md).
 
 ## Verification center and programmable interfaces
 
@@ -54,39 +58,39 @@ The local host includes a [local web app](docs/local-web.md) with an installable
 
 ## Linux portable
 
-The [official 1.1.0 Linux x86_64 release](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.0) includes a [portable archive](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.0/MechFEM-Linux-1.1.0-x86_64.tar.gz) and [SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.0/SHA256SUMS.txt). It bundles the numerical engine and serves the same bilingual local browser/PWA interface. See [portable setup and limits](docs/linux-portable.md) and [development traceability](docs/development-checklist.md).
+The [official 1.1.1 Linux x86_64 release](https://github.com/revengeramh/MechFEM/releases/tag/linux-v1.1.1) includes a [portable archive](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.1/MechFEM-Linux-1.1.1-x86_64.tar.gz) and [SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/linux-v1.1.1/SHA256SUMS.txt). It bundles the numerical engine and serves the same bilingual local browser/PWA interface. See [portable setup and limits](docs/linux-portable.md) and [development traceability](docs/development-checklist.md).
 
 ## Linux source-based host
 
 Version 1.1.0 includes a source-based local browser host for Linux using the existing bilingual UI and solver. No hosted public service is included. See [setup, limitations and local security](docs/linux.md).
 
-## Windows installation (1.1.0)
+## Windows installation (1.1.1)
 
-1. Download the [1.1.0 installer](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/MechFEM-Setup.exe) or [portable ZIP](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/MechFEM-Portable.zip) from the [official release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.0). Compare the download's SHA-256 with the [provided SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.0/SHA256SUMS.txt) before running it.
+1. Download the [1.1.1 installer](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.1/MechFEM-Setup.exe) or [portable ZIP](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.1/MechFEM-Portable.zip) from the [official release](https://github.com/revengeramh/MechFEM/releases/tag/windows-v1.1.1). Compare the download's SHA-256 with the [provided SHA-256 manifest](https://github.com/revengeramh/MechFEM/releases/download/windows-v1.1.1/SHA256SUMS.txt) before running it.
 2. Run `MechFEM-Setup.exe`, or extract the entire portable ZIP and open `MechFEM.exe`.
 3. Windows x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime are required. Python is bundled, and ordinary analysis runs offline.
 
-The 1.1.0 Windows installer is unsigned. A SHA-256 checksum verifies integrity, not the publisher's identity. Check the release notes and Authenticode signature separately. The application never executes downloaded updates automatically.
+The 1.1.1 Windows installer is unsigned. A SHA-256 checksum verifies integrity, not the publisher's identity. Check the release notes and Authenticode signature separately. The application never executes downloaded updates automatically.
 
 **Quick workflow:** choose a sample or draw a new sketch → define supports, loads and section → Solve → inspect diagrams and equilibrium → select a member for Mohr circle or export a report. On incompatible rectangular geometry, the app retains a labeled outer-fiber stress preview; valid width/depth and explicit re-solve are required for an interior shear result.
 
-## Android application (1.1.0 signed downloads)
+## Android application (1.1.1 signed downloads)
 
-**MechFEM for Android 1.1.0** brings the same engineering solver to phones and tablets, with a Persian/English touch interface, mobile sketch and model tools, large result cards, direct member Mohr circle, full-screen searchable help, offline English OCR and native file import/export.
+**MechFEM for Android 1.1.1** brings the same engineering solver to phones and tablets, with a Persian/English touch interface, mobile sketch and model tools, large result cards, direct member Mohr circle, full-screen searchable help, offline English OCR and native file import/export.
 
 | Package | Supported devices |
 |---|---|
-| [Universal 64-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.0/MechFEM-Android-1.1.0-universal64.apk) | ARM64 / x86-64 |
-| [Legacy 32-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.0/MechFEM-Android-1.1.0-legacy32.apk) | ARMv7 / x86 |
+| [Universal 64-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.1/MechFEM-Android-1.1.1-universal64.apk) | ARM64 / x86-64 |
+| [Legacy 32-bit APK](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.1/MechFEM-Android-1.1.1-legacy32.apk) | ARMv7 / x86 |
 
-**Important one-time migration:** 1.1.0 uses a new release signing certificate. Android cannot install it over 1.0.2 or earlier installations. Export all `.mfem` projects and preserve imported fonts before uninstalling the old app; uninstalling removes local recovery drafts and preferences. Install the matching 1.1.0 package and import your backups. The [previous signed 1.0.2 release](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2) remains available. Future official Android releases will use the new certificate.
+**Important one-time migration:** 1.1.0 uses a new release signing certificate. Android cannot install it over 1.0.2 or earlier installations. Export all `.mfem` projects and preserve imported fonts before uninstalling the old app; uninstalling removes local recovery drafts and preferences. Install the matching 1.1.1 package and import your backups. The [previous signed 1.0.2 release](https://github.com/revengeramh/MechFEM/releases/tag/android-v1.0.2) remains available. 1.1.1 uses the same certificate as 1.1.0, so a supported 1.1.0 installation can update in place. Back up projects before upgrading.
 
-Android 7.0+; a maintained System WebView is recommended. The apps are release-signed, work without Internet permission and are distributed via GitHub, not Google Play. Choose the compatible package and verify its [SHA-256 checksum](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.0/SHA256SUMS.txt) before installation. [Android build & user guide](android/README.md) · [Privacy](android/PRIVACY.md).
+Android 7.0+; a maintained System WebView is recommended. The apps are release-signed, work without Internet permission and are distributed via GitHub, not Google Play. Choose the compatible package and verify its [SHA-256 checksum](https://github.com/revengeramh/MechFEM/releases/download/android-v1.1.1/SHA256SUMS.txt) before installation. [Android build & user guide](android/README.md) · [Privacy](android/PRIVACY.md).
 
 ## Python installation
 
 ```sh
-python -m pip install mechfem==1.1.0
+python -m pip install mechfem==1.1.1
 # Optional plots
 python -m pip install "mechfem[visualization]==1.1.0"
 ```

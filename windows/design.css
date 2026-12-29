@@ -1139,30 +1139,30 @@
   }
 }
 
-/* Requested slower, velvet-feeling motion. The duration changes are scoped
+/* Desktop velvet motion: 1.2× the original UI duration. The duration changes are scoped
    to desktop and system no-reduced-motion; native mobile remains unchanged. */
 @media screen and (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) body :is(button,select,input:not([type=range]),textarea) {
-    transition-duration:.285s,.285s,.255s,.33s,.285s!important;
+    transition-duration:.228s,.228s,.204s,.264s,.228s!important;
     transition-timing-function:cubic-bezier(.22,.82,.22,1)!important;
   }
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) body button:enabled:active {
-    transition-duration:.15s!important;
+    transition-duration:.12s!important;
   }
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #workspaceRibbon .cadCommandPane:not([hidden]) {animation-duration:.36s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #workspaceRibbon .cadCommandPane:not([hidden]) {animation-duration:.288s}
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadResults[data-size=normal]:not([hidden]),
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadResults[data-size=expanded]:not([hidden]) {animation-duration:.42s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadFeatureTree .cadTreeRow[aria-pressed=true] {animation-duration:.39s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadResults:not([hidden]) #cadResultTitle {animation-duration:.345s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadTabs button[aria-selected=true] {animation-duration:.42s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) :is(dialog[open],details[open] > :not(summary),#dynamicResult:not(:empty)) {animation-duration:.42s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) dialog[open]::backdrop {animation-duration:.33s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) :is(#run,.action):hover::before {animation-duration:.975s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #tools button.active {animation-duration:.6s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) .pulse {animation-duration:.69s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadResults[data-size=expanded]:not([hidden]) {animation-duration:.336s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadFeatureTree .cadTreeRow[aria-pressed=true] {animation-duration:.312s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadResults:not([hidden]) #cadResultTitle {animation-duration:.276s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #cadTabs button[aria-selected=true] {animation-duration:.336s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) :is(dialog[open],details[open] > :not(summary),#dynamicResult:not(:empty)) {animation-duration:.336s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) dialog[open]::backdrop {animation-duration:.264s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) :is(#run,.action):hover::before {animation-duration:.78s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) #tools button.active {animation-duration:.48s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"])) .pulse {animation-duration:.552s}
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) .flow line {animation-duration:1.275s}
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) .drawCurve {animation-duration:.75s}
-  html[data-motion=on]:not(:has(link[href="android-mobile.css"]))::view-transition-new(root) {animation-duration:.72s}
+  html[data-motion=on]:not(:has(link[href="android-mobile.css"]))::view-transition-new(root) {animation-duration:.576s}
 
   /* Dock-only view transition snapshots, not a physical-deformation animation.
      No animation of the underlying live engineering canvas coordinates. */
@@ -1173,7 +1173,7 @@
   html.mfem-dock-transition::view-transition-new(root) {animation:none!important}
   html.mfem-dock-transition::view-transition-group(mfem-result-dock),
   html.mfem-dock-transition::view-transition-group(mfem-sketch-dock) {
-    animation-duration:.48s;
+    animation-duration:.384s;
     animation-timing-function:cubic-bezier(.22,.78,.22,1);
   }
   html.mfem-dock-transition::view-transition-image-pair(mfem-result-dock),
@@ -1190,7 +1190,7 @@
   html.mfem-dock-transition #modelPanel:not([hidden]) {view-transition-name:mfem-model-panel}
   html.mfem-dock-transition::view-transition-group(mfem-command-ribbon),
   html.mfem-dock-transition::view-transition-group(mfem-model-panel) {
-    animation-duration:.48s;
+    animation-duration:.384s;
     animation-timing-function:cubic-bezier(.22,.78,.22,1);
   }
   html.mfem-dock-transition::view-transition-image-pair(mfem-command-ribbon),
@@ -1199,7 +1199,7 @@
     overflow:hidden;
   }
   html[data-motion=on]:not(:has(link[href="android-mobile.css"])) dialog[open] {
-    animation:mfemVelvetDialog .48s cubic-bezier(.22,.78,.22,1);
+    animation:mfemVelvetDialog .384s cubic-bezier(.22,.78,.22,1);
     transform-origin:50% 54%;
   }
 }

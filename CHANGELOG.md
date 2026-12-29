@@ -2,6 +2,14 @@
 
 All notable changes to MechFEM are documented in this file.
 
+## 1.1.1 - mobile usability and responsive motion
+
+- Restore touch scrolling on results, dialogs and wide tables.
+- Prevent overlapping stress labels and preserve the MPa scale on compact screens.
+- Apply rounded controls, mobile motion and older WebView compatibility.
+- Adjust desktop animation durations to 1.2 times the original timing.
+- Preserve solvers, project format and the 1.1.0 Android signing certificate.
+
 ## 1.1.0 — modular cross-platform analysis and reproducibility
 
 - Polish the desktop interface with rounded controls, subtle glass-like chrome, responsive motion feedback and reduced-motion support; engineering diagrams remain opaque.
